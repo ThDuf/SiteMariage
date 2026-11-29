@@ -404,10 +404,10 @@ a { color: var(--or-fonce); }
   .etape { grid-template-columns: 52px 1fr; gap: 0.9rem; }
   .etape .heure::after { left: 54px; }
   .formulaire { padding: 1.4rem; }
-  .compte-a-rebours { gap: 0.5rem; }
-  .unite { min-width: 0; flex: 1 1 0; max-width: 86px; padding: 0.6rem 0.3rem; }
+  .compte-a-rebours { gap: 0.5rem; width: 100%; max-width: 400px; }
+  .unite { min-width: 0; flex: 1 1 0; max-width: 92px; padding: 0.6rem 0.2rem; }
   .valeur { font-size: 1.5rem; }
-  .etiquette { font-size: 0.6rem; letter-spacing: 0.02em; }
+  .etiquette { font-size: 0.58rem; letter-spacing: 0; }
 }
 
 #contact p { text-align: center; }
@@ -454,7 +454,9 @@ a { color: var(--or-fonce); }
     justify-content: flex-start;
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
-    background-position: center, center, 12% center;
+    /* Photo légèrement agrandie et remontée : le compte à rebours tombe sur la plage. */
+    background-size: cover, cover, auto 109%;
+    background-position: center, center, 14% 100%;
   }
   .hero .compte-a-rebours { margin-top: auto; }
 }
