@@ -42,23 +42,21 @@ const CONFIG = {
   ],
   transport: "L'île d'Aix est entièrement piétonne : aucun véhicule motorisé n'est autorisé sur l'île. Vous pourrez garez votre voiture au parking du port de Fouras (pointe de la Fumée), puis prendre le bateau pour la traversée (environ 25 minutes).",
   // Affiché sous le texte « Se déplacer ».
-  velos: "Il y a possiblité de louer des vélos mais l'ile fait 3km de long, c'est faisable à pied !.",
+  velos: "Il y a possiblité de louer des vélos mais l'ile fait 3km de long, c'est faisable à pied !",
   // Bloc « Venir sur l'île » (section Organisation).
   venirSurIle: {
     fouras: {
       titre: "Depuis Fouras (pointe de la Fumée)",
-      traversee: "Bateau toute l'année, traversée d'environ 25 minutes.",
+      traversee: "traversée d'environ 20 minutes.",
       infos: [
-        "Vendredi soir : dernier départ de Fouras à 18 h 45.",
-        // Remplacez cette ligne par les heures réelles dès la publication des horaires 2027,
-        // ex. "Samedi matin : départs de Fouras à 7 h 30, 9 h 00 et 11 h 45."
-        "Samedi matin : horaires de juin 2027 publiés début 2027 (ils changent chaque jour selon les marées)."
+        "Vendredi soir : dernier départ de Fouras à 18:45.",
+        "Samedi matin : Premier départ 8:15 puis 10:15, 11h30, 14h45."
       ],
       lien: { texte: "Horaires et réservation du bateau Fouras – Île d'Aix", url: "https://www.liaison-maritime-fouras-aix.com/horaires/" }
     },
     laRochelle: {
       titre: "Depuis La Rochelle (Vieux-Port)",
-      traversee: "Traversée d'environ 1 heure, en saison, avec :",
+      traversee: "Traversée d'environ 1 heure (avec passage par le fort Boyard!):",
       compagnies: [
         { nom: "Inter-Îles", url: "https://www.inter-iles.com/" },
         { nom: "Navipromer", url: "https://www.navipromer.com/" }
