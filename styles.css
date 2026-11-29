@@ -54,7 +54,8 @@ a { color: var(--or-fonce); }
   justify-content: space-between;
 }
 
-.marque { font-size: 1.4rem; text-decoration: none; }
+.marque { display: inline-flex; align-items: center; text-decoration: none; }
+.marque svg { width: 2.4rem; height: 2.4rem; display: block; }
 
 .liens {
   list-style: none;
@@ -437,3 +438,21 @@ a { color: var(--or-fonce); }
   opacity: 0.8;
 }
 .credit-photo a { color: inherit; }
+
+.en-construction {
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+  padding: 1.6rem 1.8rem;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed var(--or);
+  border-radius: 16px;
+  color: var(--doux);
+}
+.en-construction p { margin: 0; }
+.en-construction-titre {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--or-fonce);
+  margin-bottom: 0.4rem !important;
+}

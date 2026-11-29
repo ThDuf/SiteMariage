@@ -21,6 +21,9 @@ const CONFIG = {
   ],
   dateLimiteRsvp: "30 avril 2027",
   dressCode: "Tenue de cérémonie. Le blanc et le doré sont réservés aux mariés.",
+  // true : le programme ci-dessous est conservé mais pas affiché ; un message « en construction » le remplace.
+  // Passez à false pour afficher le programme.
+  programmeEnConstruction: true,
   // Lieux à préciser : remplacez "lieu" et "detail" par les informations définitives.
   programme: [
     { heure: "15 h 30", titre: "Accueil des invités", lieu: "Île-d'Aix — lieu précisé prochainement", detail: "Merci d'arriver 30 minutes avant le début de la cérémonie. Pensez à l'horaire du bateau depuis Fouras." },

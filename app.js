@@ -111,6 +111,12 @@ function preparerTelephones() {
 
 function remplirProgramme() {
   const liste = document.getElementById("liste-programme");
+  if (CONFIG.programmeEnConstruction) {
+    liste.hidden = true;
+    document.getElementById("intro-programme").hidden = true;
+    document.getElementById("programme-en-construction").hidden = false;
+    return;
+  }
   CONFIG.programme.forEach(function (etape) {
     const li = creer("li", "etape");
     const contenu = creer("div", "contenu");

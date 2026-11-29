@@ -19,7 +19,7 @@ Ouvrez `config.js` et remplacez les valeurs d'exemple :
 
 - `prenom1`, `prenom2`, `date` (heure française, affichée en heure de Paris pour tous les invités) (format ISO, ex. `2026-06-20T16:00:00+02:00`), `lieu` ;
 - `emailsRsvp` : liste des adresses qui recevront les réponses (le formulaire ouvre le client mail de l'invité avec la réponse pré-remplie, en destinataires multiples) ;
-- `programme` : liste des étapes de la journée (heure, titre, lieu, détail) ;
+- `programme` : liste des étapes de la journée (heure, titre, lieu, détail) ; tant que `programmeEnConstruction` vaut `true`, le programme est conservé mais remplacé sur le site par un message « Programme en construction » ;
 - `hebergement` (chaque entrée accepte un champ `lien` optionnel vers le site de réservation), `bateaux` (compagnies de la traversée Fouras ↔ Île-d'Aix, champ `lien`), `transport`, `lienCarte` (URL de la carte intégrée, ex. Google Maps `output=embed`), `dressCode`, `dateLimiteRsvp`.
 
 Pour changer les couleurs, modifiez les variables CSS en haut de `styles.css` (`--ivoire`, `--or`, etc.).
