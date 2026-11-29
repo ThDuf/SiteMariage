@@ -481,14 +481,16 @@ a:hover { color: var(--rouge); }
     justify-content: flex-start;
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
-    /* Photo dézoomée (90 % de la hauteur), calée en haut ; dessous, le sable est prolongé
-       avec la couleur du bas de la photo, en fondu pour éviter un raccord visible. */
-    background-color: #ac9a7a;
+    /* Photo nettement dézoomée (65 % de la hauteur), placée pour que les phares tombent entre
+       la date et le compte à rebours ; au-dessus le ciel et en dessous le sable sont prolongés
+       avec les couleurs du bord de la photo, en fondu pour éviter un raccord visible. */
+    background-color: #aa9878;
     background-image:
-      linear-gradient(180deg, rgba(172, 154, 122, 0) 82%, #ac9a7a 90%),
+      linear-gradient(180deg, #c2c6c8 0%, #c2c6c8 18.5%, rgba(194, 198, 200, 0) 28%),
+      linear-gradient(180deg, rgba(170, 152, 120, 0) 76%, #aa9878 82%),
       url("assets/hero-ile-d-aix.jpg");
-    background-size: cover, auto 90%;
-    background-position: center, 14% 0%;
+    background-size: cover, cover, auto 65%;
+    background-position: center, center, 0% 48%;
   }
   .hero .compte-a-rebours { margin-top: auto; }
 }
