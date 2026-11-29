@@ -100,7 +100,7 @@ a:hover { color: var(--rouge); }
   background-color: var(--sable-clair);
   background-image:
     radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
-    linear-gradient(180deg, rgba(250, 246, 241, 0.72) 0%, rgba(250, 246, 241, 0.32) 50%, rgba(250, 246, 241, 0.78) 100%),
+    linear-gradient(180deg, rgba(250, 246, 241, 0.55) 0%, rgba(250, 246, 241, 0.18) 50%, rgba(250, 246, 241, 0.6) 100%),
     url("assets/hero-ile-d-aix.jpg");
   background-size: cover, cover, cover;
   background-position: center, center, center;
