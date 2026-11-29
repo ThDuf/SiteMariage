@@ -58,13 +58,13 @@ function renseignerTextes() {
   document.getElementById("pied-noms").textContent = "Le mariage " + de(noms);
   document.title = noms + " se marient";
 
+  const emailAffiche = CONFIG.emailAffiche || CONFIG.emailsRsvp.join(", ");
   const lienEmail = document.getElementById("lien-email");
-  lienEmail.textContent = CONFIG.emailsRsvp.join(", ");
-  lienEmail.href = "mailto:" + CONFIG.emailsRsvp.join(",");
+  lienEmail.textContent = emailAffiche;
+  lienEmail.href = "mailto:" + (CONFIG.emailAffiche || CONFIG.emailsRsvp.join(","));
 
   preparerTelephones();
 
-  const emailAffiche = CONFIG.emailRsvpAffiche || CONFIG.emailsRsvp.join(" et ");
   document.getElementById("aide-rsvp").textContent =
     "Votre réponse est envoyée directement par e-mail à " + emailAffiche +
     ". En cas de problème, écrivez-nous à cette adresse.";
