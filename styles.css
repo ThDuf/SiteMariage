@@ -373,6 +373,7 @@ a:hover { color: var(--rouge); }
 .trajet + .trajet { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--ligne); }
 .trajet h4 { margin: 0 0 0.2rem; font-size: 1rem; font-weight: 600; color: var(--rouge); }
 .trajet .traversee { color: var(--doux); }
+#se-deplacer { margin-bottom: 0.8rem; }
 .liste-trajet { margin: 0.2rem 0 0.4rem; padding-left: 1.1rem; }
 .liste-trajet li { margin-bottom: 0.3rem; }
 
