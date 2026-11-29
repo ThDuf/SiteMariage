@@ -405,6 +405,8 @@ a { color: var(--or-fonce); }
   .etape { grid-template-columns: 52px 1fr; gap: 0.9rem; }
   .etape .heure::after { left: 54px; }
   .formulaire { padding: 1.4rem; }
+  /* Sur téléphone, la photo est recadrée : on la décale vers la gauche, où se trouvent les phares. */
+  .hero { background-position: center, center, 12% center, 12% center; }
   .compte-a-rebours { gap: 0.5rem; }
   .unite { min-width: 0; flex: 1 1 0; max-width: 86px; padding: 0.6rem 0.3rem; }
   .valeur { font-size: 1.5rem; }
