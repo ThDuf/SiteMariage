@@ -199,6 +199,7 @@ a:hover { color: var(--rouge); }
 
 .section-alternee { max-width: none; background: var(--blanc); }
 .section-alternee > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.section.section-alternee > h2 { margin-left: auto; margin-right: auto; }
 
 .section h2 {
   font-size: clamp(1.9rem, 4vw, 2.6rem);
