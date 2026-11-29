@@ -35,6 +35,13 @@ function creer(balise, classe, texte) {
   return el;
 }
 
+// Le site a plusieurs pages : on n'agit que sur les éléments présents sur la page courante.
+function siPresent(id, action) {
+  const element = document.getElementById(id);
+  if (element) action(element);
+  return element;
+}
+
 function creerLienExterne(href, texte) {
   const a = creer("a", null, texte);
   a.href = href;
@@ -45,47 +52,53 @@ function creerLienExterne(href, texte) {
 
 function renseignerTextes() {
   const noms = CONFIG.prenom1 + " & " + CONFIG.prenom2;
-  const titre = document.getElementById("noms-couple");
-  titre.textContent = "";
-  titre.append(CONFIG.prenom1 + " ", creer("span", "et", "&"), " " + CONFIG.prenom2);
-  document.getElementById("date-affichee").textContent = formatDateAffichee(CONFIG.date);
-  document.getElementById("lieu-affiche").textContent = CONFIG.lieu;
-  document.getElementById("date-limite").textContent = CONFIG.dateLimiteRsvp;
-  const seDeplacer = document.getElementById("se-deplacer");
-  (CONFIG.seDeplacer || []).forEach(function (partie) {
-    const bloc = creer("div", "trajet");
-    bloc.append(creer("h4", null, partie.titre), creer("p", null, partie.texte));
-    seDeplacer.appendChild(bloc);
+  siPresent("noms-couple", function (titre) {
+    titre.textContent = "";
+    titre.append(CONFIG.prenom1 + " ", creer("span", "et", "&"), " " + CONFIG.prenom2);
+    document.title = noms + " se marient";
   });
-  document.getElementById("texte-organisateurs").textContent = CONFIG.organisateurs;
-  document.getElementById("pied-noms").textContent = "Le mariage " + de(noms);
-  document.title = noms + " se marient";
+  siPresent("date-affichee", function (e) { e.textContent = formatDateAffichee(CONFIG.date); });
+  siPresent("lieu-affiche", function (e) { e.textContent = CONFIG.lieu; });
+  siPresent("date-limite", function (e) { e.textContent = CONFIG.dateLimiteRsvp; });
+  siPresent("se-deplacer", function (seDeplacer) {
+    (CONFIG.seDeplacer || []).forEach(function (partie) {
+      const bloc = creer("div", "trajet");
+      bloc.append(creer("h4", null, partie.titre), creer("p", null, partie.texte));
+      seDeplacer.appendChild(bloc);
+    });
+  });
+  siPresent("texte-organisateurs", function (e) { e.textContent = CONFIG.organisateurs; });
+  siPresent("pied-noms", function (e) { e.textContent = "Le mariage " + de(noms); });
 
   const emailAffiche = CONFIG.emailAffiche || CONFIG.emailsRsvp.join(", ");
-  const lienEmail = document.getElementById("lien-email");
-  lienEmail.textContent = emailAffiche;
-  lienEmail.href = "mailto:" + (CONFIG.emailAffiche || CONFIG.emailsRsvp.join(","));
+  siPresent("lien-email", function (lienEmail) {
+    lienEmail.textContent = emailAffiche;
+    lienEmail.href = "mailto:" + (CONFIG.emailAffiche || CONFIG.emailsRsvp.join(","));
+  });
 
   preparerTelephones();
 
-  document.getElementById("aide-rsvp").textContent =
-    "Votre réponse est envoyée directement par e-mail à " + emailAffiche +
-    ". En cas de problème, écrivez-nous à cette adresse.";
-
-  document.getElementById("lien-plan").href =
-    "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.lieu);
-
-  const debut = new Date(CONFIG.date);
-  const fin = new Date(debut.getTime() + 8 * 3600 * 1000);
-  const params = new URLSearchParams({
-    action: "TEMPLATE",
-    text: "Mariage " + de(noms),
-    dates: formatHorodatageGoogle(debut) + "/" + formatHorodatageGoogle(fin),
-    details: "Cérémonie puis réception. Merci de confirmer votre présence sur le site du mariage.",
-    location: CONFIG.lieu
+  siPresent("aide-rsvp", function (e) {
+    e.textContent = "Votre réponse est envoyée directement par e-mail à " + emailAffiche +
+      ". En cas de problème, écrivez-nous à cette adresse.";
   });
-  document.getElementById("lien-calendrier").href =
-    "https://calendar.google.com/calendar/render?" + params.toString();
+
+  siPresent("lien-plan", function (e) {
+    e.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.lieu);
+  });
+
+  siPresent("lien-calendrier", function (e) {
+    const debut = new Date(CONFIG.date);
+    const fin = new Date(debut.getTime() + 8 * 3600 * 1000);
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: "Mariage " + de(noms),
+      dates: formatHorodatageGoogle(debut) + "/" + formatHorodatageGoogle(fin),
+      details: "Cérémonie puis réception. Merci de confirmer votre présence sur le site du mariage.",
+      location: CONFIG.lieu
+    });
+    e.href = "https://calendar.google.com/calendar/render?" + params.toString();
+  });
 }
 
 // Les numéros ne sont insérés dans la page qu'au clic sur le bouton (protection contre les robots).
@@ -93,6 +106,7 @@ function preparerTelephones() {
   const bloc = document.getElementById("bloc-telephones");
   const bouton = document.getElementById("bouton-telephones");
   const liste = document.getElementById("liste-telephones");
+  if (!bloc) return;
   const telephones = CONFIG.telephones || [];
   if (!telephones.length) {
     bloc.hidden = true;
@@ -115,6 +129,7 @@ function preparerTelephones() {
 
 function remplirProgramme() {
   const liste = document.getElementById("liste-programme");
+  if (!liste) return;
   if (CONFIG.programmeEnConstruction) {
     liste.hidden = true;
     document.getElementById("intro-programme").hidden = true;
@@ -136,6 +151,7 @@ function remplirProgramme() {
 
 function remplirHebergement() {
   const conteneur = document.getElementById("liste-hebergement");
+  if (!conteneur) return;
   CONFIG.hebergement.forEach(function (h) {
     const carte = creer("article", "carte");
     const titre = creer("h3");
@@ -185,6 +201,7 @@ function lancerCompteARebours() {
     minutes: document.getElementById("cb-minutes"),
     secondes: document.getElementById("cb-secondes")
   };
+  if (!el.jours) return;
   let minuterie = null;
   function tick() {
     const reste = Math.max(0, cible - Date.now());
@@ -211,6 +228,7 @@ function ouvrirClientMail(sujet, lignes) {
 // Si l'invité répond « Non », le nombre de personnes n'a pas de sens : on désactive le champ.
 function gererPresence() {
   const formulaire = document.getElementById("formulaire-rsvp");
+  if (!formulaire) return;
   const nombre = formulaire.nombre;
   formulaire.querySelectorAll('input[name="presence"]').forEach(function (radio) {
     radio.addEventListener("change", function () {
@@ -365,6 +383,7 @@ function genererQrCode() {
 function activerMenuMobile() {
   const bouton = document.getElementById("bouton-menu");
   const liens = document.getElementById("liens");
+  if (!bouton || !liens) return;
   function fermer() {
     liens.classList.remove("ouvert");
     bouton.setAttribute("aria-expanded", "false");
@@ -390,8 +409,12 @@ genererQrCode();
 lancerCompteARebours();
 activerMenuMobile();
 gererPresence();
-document.getElementById("formulaire-rsvp").addEventListener("submit", envoyerRsvp);
-document.getElementById("lien-mailto-secours").addEventListener("click", function (e) {
-  e.preventDefault();
-  ouvrirClientMail(dernierSujet, dernieresLignes);
+siPresent("formulaire-rsvp", function (formulaire) {
+  formulaire.addEventListener("submit", envoyerRsvp);
+});
+siPresent("lien-mailto-secours", function (lien) {
+  lien.addEventListener("click", function (e) {
+    e.preventDefault();
+    ouvrirClientMail(dernierSujet, dernieresLignes);
+  });
 });
