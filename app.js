@@ -51,9 +51,12 @@ function renseignerTextes() {
   document.getElementById("date-affichee").textContent = formatDateAffichee(CONFIG.date);
   document.getElementById("lieu-affiche").textContent = CONFIG.lieu;
   document.getElementById("date-limite").textContent = CONFIG.dateLimiteRsvp;
-  document.getElementById("texte-transport").textContent = CONFIG.transport;
-  const velos = document.getElementById("texte-velos");
-  if (CONFIG.velos) velos.textContent = CONFIG.velos; else velos.remove();
+  const seDeplacer = document.getElementById("se-deplacer");
+  (CONFIG.seDeplacer || []).forEach(function (partie) {
+    const bloc = creer("div", "trajet");
+    bloc.append(creer("h4", null, partie.titre), creer("p", null, partie.texte));
+    seDeplacer.appendChild(bloc);
+  });
   document.getElementById("texte-organisateurs").textContent = CONFIG.organisateurs;
   document.getElementById("pied-noms").textContent = "Le mariage " + de(noms);
   document.title = noms + " se marient";

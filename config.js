@@ -40,9 +40,17 @@ const CONFIG = {
     { nom: "Logements Chaudet", adresse: "Île-d'Aix", info: "Logements meublés réservés pour les invités du mariage — lien à compléter.", lien: "" },
     { nom: "Pierre & Vacances — Le Fort de la Rade", adresse: "Île-d'Aix, à 300 m de l'embarcadère", info: "Appartements et maisons dans l'enceinte fortifiée, piscine en saison. Meilleur prix garanti sur le site officiel.", lien: "https://www.pierreetvacances.com/fr-fr/fp_IXF_location-residence-le-fort-de-la-rade" }
   ],
-  transport: "L'île d'Aix est entièrement piétonne : aucun véhicule motorisé n'est autorisé sur l'île. Vous pourrez garez votre voiture au parking du port de Fouras (pointe de la Fumée), puis prendre le bateau pour la traversée (environ 25 minutes).",
-  // Affiché sous le texte « Se déplacer ».
-  velos: "Il y a possiblité de louer des vélos mais l'ile fait 3km de long, c'est faisable à pied !",
+  // Bloc « Se déplacer » : une sous-partie par mode de déplacement (titre en rouge).
+  seDeplacer: [
+    {
+      titre: "À pied",
+      texte: "L'île d'Aix est entièrement piétonne\u00a0: aucun véhicule motorisé n'y est autorisé. Vous pourrez garer votre voiture au parking du port de Fouras (pointe de la Fumée), puis prendre le bateau pour la traversée. L'île ne fait que 3\u00a0km de long\u00a0: tout se fait facilement à pied\u00a0!"
+    },
+    {
+      titre: "À vélo",
+      texte: "Il est aussi possible de louer des vélos sur l'île."
+    }
+  ],
   // Bloc « Venir sur l'île » (section Organisation).
   venirSurIle: {
     fouras: {
