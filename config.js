@@ -37,11 +37,29 @@ const CONFIG = {
     { nom: "Logements Chaudet", adresse: "Île-d'Aix", info: "Logements meublés réservés pour les invités du mariage — lien à compléter.", lien: "" },
     { nom: "Pierre & Vacances — Le Fort de la Rade", adresse: "Île-d'Aix, à 300 m de l'embarcadère", info: "Appartements et maisons dans l'enceinte fortifiée, piscine en saison. Meilleur prix garanti sur le site officiel.", lien: "https://www.pierreetvacances.com/fr-fr/fp_IXF_location-residence-le-fort-de-la-rade" }
   ],
-  transport: "L'île d'Aix est entièrement piétonne : aucun véhicule motorisé n'est autorisé sur l'île. Garez votre voiture au parking du port de Fouras (pointe de la Fumée), puis prenez le bateau pour la traversée (environ 20 minutes).",
-  bateaux: [
-    { nom: "Inter Îles", info: "Liaisons maritimes Fouras ↔ Île d'Aix, et croisières depuis La Rochelle vers l'île d'Aix et Fort Boyard.", lien: "https://www.inter-iles.com/" },
-    { nom: "Navipromer", info: "Liaisons et croisières vers l'île d'Aix et Fort Boyard au départ de Fouras.", lien: "https://www.navipromer.com/" }
-  ],
+  transport: "L'île d'Aix est entièrement piétonne : aucun véhicule motorisé n'est autorisé sur l'île. Garez votre voiture au parking du port de Fouras (pointe de la Fumée), puis prenez le bateau pour la traversée (environ 25 minutes).",
+  // Bloc « Venir sur l'île » (section Organisation).
+  venirSurIle: {
+    fouras: {
+      titre: "Depuis Fouras (pointe de la Fumée)",
+      traversee: "Bateau toute l'année, traversée d'environ 25 minutes.",
+      infos: [
+        "Vendredi soir : dernier départ de Fouras à 18 h 45.",
+        // Remplacez cette ligne par les heures réelles dès la publication des horaires 2027,
+        // ex. "Samedi matin : départs de Fouras à 7 h 30, 9 h 00 et 11 h 45."
+        "Samedi matin : horaires de juin 2027 publiés début 2027 (ils changent chaque jour selon les marées)."
+      ],
+      lien: { texte: "Horaires et réservation du bateau Fouras – Île d'Aix", url: "https://www.liaison-maritime-fouras-aix.com/horaires/" }
+    },
+    laRochelle: {
+      titre: "Depuis La Rochelle (Vieux-Port)",
+      traversee: "Traversée d'environ 1 heure, en saison, avec :",
+      compagnies: [
+        { nom: "Inter-Îles", url: "https://www.inter-iles.com/" },
+        { nom: "Navipromer", url: "https://www.navipromer.com/" }
+      ]
+    }
+  },
   lienCarte: "https://www.google.com/maps?q=%C3%8Ele-d%27Aix%2C+17123+Charente-Maritime&z=14&output=embed",
   organisateurs: "Pour toute question, écrivez-nous ou appelez-nous, nous vous répondrons avec plaisir."
 };

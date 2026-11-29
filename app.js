@@ -139,13 +139,36 @@ function remplirHebergement() {
   });
 }
 
-function remplirBateaux() {
-  const liste = document.getElementById("liste-bateaux");
-  CONFIG.bateaux.forEach(function (b) {
+function remplirVenirSurIle() {
+  const conteneur = document.getElementById("venir-sur-ile");
+  const v = CONFIG.venirSurIle;
+  if (!conteneur || !v) return;
+
+  function sousPartie(titre, traversee) {
+    const bloc = creer("div", "trajet");
+    bloc.append(creer("h4", null, titre), creer("p", "traversee", traversee));
+    conteneur.appendChild(bloc);
+    return bloc;
+  }
+
+  const f = sousPartie(v.fouras.titre, v.fouras.traversee);
+  const infos = creer("ul", "liste-trajet");
+  v.fouras.infos.forEach(function (texte) { infos.appendChild(creer("li", null, texte)); });
+  f.appendChild(infos);
+  if (v.fouras.lien) {
+    const p = creer("p");
+    p.appendChild(creerLienExterne(v.fouras.lien.url, v.fouras.lien.texte));
+    f.appendChild(p);
+  }
+
+  const r = sousPartie(v.laRochelle.titre, v.laRochelle.traversee);
+  const compagnies = creer("ul", "liste-trajet");
+  v.laRochelle.compagnies.forEach(function (c) {
     const li = creer("li");
-    li.append(b.lien ? creerLienExterne(b.lien, b.nom) : b.nom, " — " + b.info);
-    liste.appendChild(li);
+    li.appendChild(creerLienExterne(c.url, c.nom));
+    compagnies.appendChild(li);
   });
+  r.appendChild(compagnies);
 }
 
 function lancerCompteARebours() {
@@ -355,7 +378,7 @@ function activerMenuMobile() {
 renseignerTextes();
 remplirProgramme();
 remplirHebergement();
-remplirBateaux();
+remplirVenirSurIle();
 chargerCarte();
 genererQrCode();
 lancerCompteARebours();
