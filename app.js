@@ -12,11 +12,10 @@ function formatJourFrancais(iso) {
   });
 }
 
-function formatDateFrancaise(iso) {
-  const heure = new Date(iso)
-    .toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: FUSEAU })
-    .replace(":", " h ");
-  return formatJourFrancais(iso) + " à " + heure;
+// Ex. « Samedi 12 juin 2027 » (majuscule initiale, sans l'heure).
+function formatDateAffichee(iso) {
+  const jour = formatJourFrancais(iso);
+  return jour.charAt(0).toUpperCase() + jour.slice(1);
 }
 
 function formatHorodatageGoogle(d) {
@@ -49,11 +48,10 @@ function renseignerTextes() {
   const titre = document.getElementById("noms-couple");
   titre.textContent = "";
   titre.append(CONFIG.prenom1 + " ", creer("span", "et", "&"), " " + CONFIG.prenom2);
-  document.getElementById("date-affichee").textContent = formatDateFrancaise(CONFIG.date);
+  document.getElementById("date-affichee").textContent = formatDateAffichee(CONFIG.date);
   document.getElementById("lieu-affiche").textContent = CONFIG.lieu;
   document.getElementById("date-limite").textContent = CONFIG.dateLimiteRsvp;
   document.getElementById("texte-transport").textContent = CONFIG.transport;
-  document.getElementById("texte-dresscode").textContent = CONFIG.dressCode;
   document.getElementById("texte-organisateurs").textContent = CONFIG.organisateurs;
   document.getElementById("pied-noms").textContent = "Le mariage " + de(noms);
   document.title = noms + " se marient";
