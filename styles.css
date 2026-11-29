@@ -96,10 +96,9 @@ a { color: var(--or-fonce); }
   background-image:
     radial-gradient(ellipse at 50% 0%, rgba(176, 141, 62, 0.18), transparent 60%),
     linear-gradient(180deg, rgba(250, 247, 242, 0.88) 0%, rgba(250, 247, 242, 0.58) 50%, rgba(250, 247, 242, 0.9) 100%),
-    url("assets/hero-ile-d-aix.jpg"),
-    url("https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Aix_island_lighthouses_%282013%29.jpg/1920px-Aix_island_lighthouses_%282013%29.jpg");
-  background-size: cover, cover, cover, cover;
-  background-position: center, center, center, center;
+    url("assets/hero-ile-d-aix.jpg");
+  background-size: cover, cover, cover;
+  background-position: center, center, center;
   background-repeat: no-repeat;
 }
 
@@ -405,8 +404,6 @@ a { color: var(--or-fonce); }
   .etape { grid-template-columns: 52px 1fr; gap: 0.9rem; }
   .etape .heure::after { left: 54px; }
   .formulaire { padding: 1.4rem; }
-  /* Sur téléphone, la photo est recadrée : on montre la partie de l'image où se trouvent les phares. */
-  .hero { background-position: center, center, 21% center, 21% center; }
   .compte-a-rebours { gap: 0.5rem; }
   .unite { min-width: 0; flex: 1 1 0; max-width: 86px; padding: 0.6rem 0.3rem; }
   .valeur { font-size: 1.5rem; }
@@ -429,17 +426,6 @@ a { color: var(--or-fonce); }
   #liste-hebergement .carte p { font-size: 0.92rem; }
 }
 
-.hero { position: relative; }
-.credit-photo {
-  position: absolute;
-  right: 0.8rem;
-  bottom: 0.5rem;
-  margin: 0;
-  font-size: 0.68rem;
-  color: var(--doux);
-  opacity: 0.8;
-}
-.credit-photo a { color: inherit; }
 
 .en-construction {
   max-width: 560px;
@@ -457,4 +443,18 @@ a { color: var(--or-fonce); }
   font-size: 1.35rem;
   color: var(--or-fonce);
   margin-bottom: 0.4rem !important;
+}
+
+/* Écrans en hauteur (téléphones, tablettes) : la photo est recadrée sur les phares,
+   et le contenu de l'accueil est écarté (prénoms en haut, compte à rebours en bas)
+   pour laisser les phares visibles au milieu. */
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    min-height: max(calc(100svh - 3.5rem), 48rem);
+    justify-content: flex-start;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    background-position: center, center, 12% center;
+  }
+  .hero .compte-a-rebours { margin-top: auto; }
 }
