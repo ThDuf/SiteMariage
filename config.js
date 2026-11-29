@@ -35,20 +35,21 @@ const CONFIG = {
     { heure: "23 h 00", titre: "Soirée dansante", lieu: "Lieu précisé prochainement", detail: "Jusqu'au bout de la nuit, avec gâteau de minuit." }
   ],
   hebergement: [
-    { nom: "La maison familiale", adresse: "Île-d'Aix — adresse transmise avec l'invitation", info: "Chambres disponibles chez la famille d'Adèle & Thibault — écrivez-nous pour réserver la vôtre.", lien: "" },
-    { nom: "Hôtel Napoléon", adresse: "Rue Gourgaud, Île-d'Aix, 17123", info: "18 chambres au cœur du village, bloc réservé au nom du mariage. Aucun véhicule sur l'île : parking réservé au port de Fouras.", lien: "https://hotel-ile-aix.com/" },
-    { nom: "Logements Chaudet", adresse: "Île-d'Aix", info: "Logements meublés réservés pour les invités du mariage — lien à compléter.", lien: "" },
-    { nom: "Pierre & Vacances — Le Fort de la Rade", adresse: "Île-d'Aix, à 300 m de l'embarcadère", info: "Appartements et maisons dans l'enceinte fortifiée, piscine en saison. Meilleur prix garanti sur le site officiel.", lien: "https://www.pierreetvacances.com/fr-fr/fp_IXF_location-residence-le-fort-de-la-rade" }
+    { nom: "La maison familiale", adresse: "Île-d'Aix — Place d'Austerlitz", info: "Chambres disponibles pour une seulement nuit (sdb communes).", lien: "https://iledaix.fr/la-maison-familiale" },
+    { nom: "Hôtel Napoléon", adresse: "Rue Gourgaud, Île-d'Aix, 17123", info: "18 chambres au cœur du village", lien: "https://hotel-ile-aix.com/" },
+    { nom: "Logements Chaudet", adresse: "Île-d'Aix", info: "Logements meublés réservés pour les invités du mariage — lien à compléter.", lien: "https://www.locations-saisonnieres-iledaix.com/" },
+    { nom: "Pierre & Vacances — Le Fort de la Rade", adresse: "Île-d'Aix, proche du port", info: "Appartements et maisons dans l'enceinte fortifiée, piscine en saison.", lien: "https://www.pierreetvacances.com/fr-fr/fp_IXF_location-residence-le-fort-de-la-rade" },
+    { nom: "Location de logements", adresse: "Île-d'Aix", info:"Vous pouvez aussi trouver d'autres logements sur Airbnb ou d'autres sites de location, lien: "https://www.airbnb.fr" } 
   ],
   // Bloc « Se déplacer » : une sous-partie par mode de déplacement (titre en rouge).
   seDeplacer: [
     {
       titre: "À pied",
-      texte: "L'île d'Aix est entièrement piétonne\u00a0: aucun véhicule motorisé n'y est autorisé. Vous pourrez garer votre voiture au parking du port de Fouras (pointe de la Fumée), puis prendre le bateau pour la traversée. L'île ne fait que 3\u00a0km de long\u00a0: tout se fait facilement à pied\u00a0!"
+      texte: "L'île d'Aix est entièrement piétonne\u00a0: aucun véhicule motorisé n'y est autorisé. Vous pourrez garer votre voiture au parking du port de Fouras, puis prendre le bateau."
     },
     {
       titre: "À vélo",
-      texte: "Il est aussi possible de louer des vélos sur l'île."
+      texte: "Il y a possiblité de louer des vélos mais l'ile fait 3km de long, c'est faisable à pied !"
     }
   ],
   // Bloc « Venir sur l'île » (section Organisation).
