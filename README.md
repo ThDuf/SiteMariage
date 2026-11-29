@@ -4,7 +4,9 @@ Site statique en français, sans serveur ni base de données, publiable tel quel
 
 ## Fichiers
 
-- `index.html` : la page unique (accueil avec compte à rebours, organisation, hébergement, formulaire RSVP, contact).
+- `index.html` : la page principale (accueil avec compte à rebours, organisation, carte, hébergement, contact).
+- `rsvp.html` : la page de réponse (formulaire RSVP).
+- `venir-sur-l-ile.html` : la carte illustrée pour venir sur l'île (images `assets/carte-ile-d-aix-1000.jpg` et `-2000.jpg`, exportées du design Claude « Carte de l'île d'Aix »).
 - `config.js` : **seul fichier à modifier** pour personnaliser le site (prénoms, date, lieu, e-mail de réception des RSVP, programme de la journée, hébergements).
 - `app.js` : affichage dynamique (compte à rebours, programme, hébergements et compagnies de bateaux avec liens, carte intégrée, QR code en pied de page, lien agenda Google, génération de l'e-mail RSVP).
 - `styles.css` : mise en page (couleurs inspirées des phares de l’île d’Aix : blanc, rouge, sable et brun foncé ; responsive mobile).

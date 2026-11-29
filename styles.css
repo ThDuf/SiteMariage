@@ -488,3 +488,22 @@ a:hover { color: var(--rouge); }
   }
   .hero .compte-a-rebours { margin-top: auto; }
 }
+
+/* Pages secondaires (RSVP, Venir sur l'île) */
+.section h1.titre-page {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  text-align: center;
+  margin: 0 0 0.8rem;
+}
+.carte-illustree { max-width: 1000px; margin: 0.6rem auto 0; }
+.carte-illustree img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--ligne);
+  box-shadow: var(--ombre);
+}
+.carte-illustree figcaption { margin-top: 0.7rem; text-align: center; color: var(--doux); font-size: 0.9rem; }
+.retour { text-align: center; margin: 1.6rem 0 0; }
+.lien-page { margin-top: 1rem; font-weight: 600; }

@@ -27,7 +27,7 @@
         <li><a href="#organisation">Organisation</a></li>
         <li><a href="#carte">Carte</a></li>
         <li><a href="#hebergement">Hébergement</a></li>
-        <li><a href="#rsvp">RSVP</a></li>
+        <li><a href="rsvp.html">RSVP</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -47,7 +47,7 @@
         <div class="unite"><span class="valeur" id="cb-secondes">–</span><span class="etiquette">secondes</span></div>
       </div>
       <div class="actions-hero">
-        <a class="bouton bouton-principal" href="#rsvp">Confirmer ma présence</a>
+        <a class="bouton bouton-principal" href="rsvp.html">Confirmer ma présence</a>
         <a class="bouton bouton-secondaire" id="lien-calendrier" href="#" target="_blank" rel="noopener">Ajouter à mon agenda</a>
       </div>
     </section>
@@ -69,6 +69,7 @@
         <article class="carte">
           <h3>Venir sur l'île</h3>
           <div id="venir-sur-ile"></div>
+          <p class="lien-page"><a href="venir-sur-l-ile.html">Voir la carte pour venir sur l'île →</a></p>
         </article>
       </div>
     </section>
@@ -85,47 +86,7 @@
       <div class="cartes" id="liste-hebergement"></div>
     </section>
 
-    <section id="rsvp" class="section section-alternee">
-      <h2>Répondez-nous (RSVP)</h2>
-      <p class="introduction">Merci de confirmer votre présence avant le <strong id="date-limite"></strong>. Le formulaire envoie directement votre réponse par e-mail — si cela échoue, il ouvre votre client e-mail avec la réponse pré-remplie.</p>
-      <form id="formulaire-rsvp" class="formulaire" novalidate>
-        <div class="champ">
-          <label for="nom">Votre nom complet *</label>
-          <input type="text" id="nom" name="nom" required autocomplete="name">
-        </div>
-        <div class="champ">
-          <label for="email">Votre e-mail *</label>
-          <input type="email" id="email" name="email" required autocomplete="email">
-        </div>
-        <div class="champ">
-          <label for="nombre">Nombre de personnes (vous compris) *</label>
-          <input type="number" id="nombre" name="nombre" min="1" max="10" value="1" required>
-        </div>
-        <fieldset class="champ">
-          <legend>Serez-vous des nôtres ? *</legend>
-          <label class="radio"><input type="radio" name="presence" value="oui" required> Oui, avec joie</label>
-          <label class="radio"><input type="radio" name="presence" value="non"> Non, hélas</label>
-        </fieldset>
-        <div class="champ">
-          <label for="restrictions">Allergies ou régimes alimentaires</label>
-          <textarea id="restrictions" name="restrictions" rows="2" placeholder="Précisez ici toute allergie ou préférence (végétarien, sans gluten, etc.)"></textarea>
-        </div>
-        <div class="champ">
-          <label for="message">Un mot pour les mariés</label>
-          <textarea id="message" name="message" rows="3" placeholder="Félicitations, conseils, anecdote…"></textarea>
-        </div>
-        <div class="pot-de-miel" aria-hidden="true">
-          <label for="_honey">Ne pas remplir ce champ</label>
-          <input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off">
-        </div>
-        <button type="submit" class="bouton bouton-principal" id="bouton-envoyer">Envoyer ma réponse</button>
-        <p class="aide" id="aide-rsvp"></p>
-        <p class="aide" id="statut-rsvp" role="status"></p>
-        <p class="aide"><a id="lien-mailto-secours" href="#" hidden>Ouvrir mon client e-mail à la place</a></p>
-      </form>
-    </section>
-
-    <section id="contact" class="section">
+    <section id="contact" class="section section-alternee">
       <h2>Contact</h2>
       <p id="texte-organisateurs" class="introduction"></p>
       <p>E-mail : <a id="lien-email" href="#"></a></p>
