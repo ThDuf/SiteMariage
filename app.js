@@ -64,9 +64,10 @@ function renseignerTextes() {
 
   preparerTelephones();
 
+  const emailAffiche = CONFIG.emailRsvpAffiche || CONFIG.emailsRsvp.join(" et ");
   document.getElementById("aide-rsvp").textContent =
-    "Votre réponse est envoyée directement par e-mail à " + CONFIG.emailsRsvp.join(" et ") +
-    ". En cas de problème, écrivez-nous à ces adresses.";
+    "Votre réponse est envoyée directement par e-mail à " + emailAffiche +
+    ". En cas de problème, écrivez-nous à cette adresse.";
 
   document.getElementById("lien-plan").href =
     "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.lieu);

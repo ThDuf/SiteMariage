@@ -4,6 +4,8 @@ const CONFIG = {
   date: "2027-06-12T16:00:00+02:00",
   lieu: "Île-d'Aix, 17123 Charente-Maritime",
   emailsRsvp: ["dufresne.thibault@gmail.com", "adele.et.thibault@gmail.com"],
+  // Adresse affichée sous le formulaire RSVP (les réponses partent quand même vers toutes les adresses de emailsRsvp).
+  emailRsvpAffiche: "adele.et.thibault@gmail.com",
   rsvpDirect: {
     actif: true,
     endpoint: "https://formsubmit.co/ajax/dufresne.thibault@gmail.com",
