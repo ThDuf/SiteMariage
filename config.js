@@ -39,7 +39,7 @@ const CONFIG = {
     { nom: "Hôtel Napoléon", adresse: "Rue Gourgaud, Île-d'Aix, 17123", info: "18 chambres au cœur du village", lien: "https://hotel-ile-aix.com/" },
     { nom: "Logements Chaudet", adresse: "Île-d'Aix", info: "Logements meublés réservés pour les invités du mariage — lien à compléter.", lien: "https://www.locations-saisonnieres-iledaix.com/" },
     { nom: "Pierre & Vacances — Le Fort de la Rade", adresse: "Île-d'Aix, proche du port", info: "Appartements et maisons dans l'enceinte fortifiée, piscine en saison.", lien: "https://www.pierreetvacances.com/fr-fr/fp_IXF_location-residence-le-fort-de-la-rade" },
-    { nom: "Location de logements", adresse: "Île-d'Aix", info:"Vous pouvez aussi trouver d'autres logements sur Airbnb ou d'autres sites de location, lien: "https://www.airbnb.fr" } 
+    { nom: "Location de logements", adresse: "Île-d'Aix", info:"Vous pouvez aussi trouver d'autres logements sur Airbnb ou d'autres sites de location", lien: "https://www.airbnb.fr" } 
   ],
   // Bloc « Se déplacer » : une sous-partie par mode de déplacement (titre en rouge).
   seDeplacer: [
@@ -58,8 +58,8 @@ const CONFIG = {
       titre: "Depuis Fouras (pointe de la Fumée)",
       traversee: "traversée d'environ 20 minutes.",
       infos: [
-        "Vendredi soir : dernier départ de Fouras à 18:45.",
-        "Samedi matin : Premier départ 8:15 puis 10:15, 11h30, 14h45."
+        "Vendredi soir : dernier départ de Fouras à 18 h 45.",
+        "Samedi matin : Premier départ 8 h 15 puis 10 h 15, 11 h 30, 14 h 45."
       ],
       lien: { texte: "Horaires et réservation du bateau Fouras – Île d'Aix", url: "https://www.liaison-maritime-fouras-aix.com/horaires/" }
     },
