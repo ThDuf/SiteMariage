@@ -357,6 +357,15 @@ a:hover { color: var(--rouge); }
   background: var(--blanc);
 }
 
+.photo-couple { margin: 0 auto 1.6rem; max-width: 340px; }
+.photo-couple img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 6px solid var(--blanc);
+  box-shadow: var(--ombre);
+}
 .pied p { margin: 0.2rem 0; }
 .pied .petit { color: var(--doux); font-size: 0.9rem; }
 #pied-noms { font-family: Lora, "Playfair Display", Georgia, serif; font-size: 1.2rem; }
