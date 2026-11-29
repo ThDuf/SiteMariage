@@ -330,8 +330,8 @@ function genererQrCode() {
     text: window.location.origin + window.location.pathname,
     width: 140,
     height: 140,
-    colorDark: "#2e2a26",
-    colorLight: "#fffdf9"
+    colorDark: "#2a1e18",
+    colorLight: "#ffffff"
   });
 }
 

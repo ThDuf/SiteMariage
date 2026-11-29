@@ -1,13 +1,16 @@
 :root {
   color-scheme: light;
-  --ivoire: #faf7f2;
-  --papier: #fffdf9;
-  --encre: #2e2a26;
-  --doux: #7a7268;
-  --or: #b08d3e;
-  --or-fonce: #8f7130;
-  --ligne: #e8e0d2;
-  --ombre: 0 16px 40px rgba(70, 58, 35, 0.12);
+  /* Palette inspirée de la photo des phares : blanc des tours, rouge des lanternes,
+     sable de la plage, brun foncé pour la typographie. */
+  --sable-clair: #faf6f1;
+  --blanc: #ffffff;
+  --encre: #2a1e18;
+  --brun: #4a2c1e;
+  --doux: #7a665a;
+  --rouge: #b5312a;
+  --rouge-fonce: #8f241f;
+  --ligne: #ece2d8;
+  --ombre: 0 16px 40px rgba(74, 44, 30, 0.10);
 }
 
 * { box-sizing: border-box; }
@@ -24,23 +27,25 @@ body {
   margin: 0;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--encre);
-  background: var(--ivoire);
+  background: var(--sable-clair);
   line-height: 1.6;
 }
 
 h1, h2, h3 {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  color: var(--brun);
+  font-family: Lora, "Playfair Display", Georgia, "Times New Roman", serif;
   font-weight: 600;
   line-height: 1.2;
 }
 
-a { color: var(--or-fonce); }
+a { color: var(--brun); text-decoration-color: rgba(181, 49, 42, 0.5); }
+a:hover { color: var(--rouge); }
 
 .barre {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(250, 247, 242, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--ligne);
 }
@@ -72,12 +77,12 @@ a { color: var(--or-fonce); }
   letter-spacing: 0.02em;
 }
 
-.liens a:hover { color: var(--or-fonce); }
+.liens a:hover { color: var(--rouge); }
 
 .bouton-menu {
   display: none;
   border: 1px solid var(--ligne);
-  background: var(--papier);
+  background: var(--blanc);
   font-size: 1.2rem;
   border-radius: 8px;
   padding: 0.2rem 0.6rem;
@@ -92,10 +97,10 @@ a { color: var(--or-fonce); }
   justify-content: center;
   text-align: center;
   padding: 4rem 1.5rem;
-  background-color: var(--ivoire);
+  background-color: var(--sable-clair);
   background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(176, 141, 62, 0.18), transparent 60%),
-    linear-gradient(180deg, rgba(250, 247, 242, 0.88) 0%, rgba(250, 247, 242, 0.58) 50%, rgba(250, 247, 242, 0.9) 100%),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
+    linear-gradient(180deg, rgba(250, 246, 241, 0.88) 0%, rgba(250, 246, 241, 0.55) 50%, rgba(250, 246, 241, 0.9) 100%),
     url("assets/hero-ile-d-aix.jpg");
   background-size: cover, cover, cover;
   background-position: center, center, center;
@@ -103,7 +108,7 @@ a { color: var(--or-fonce); }
 }
 
 .hero h1, .sur-titre, .date-lieu {
-  text-shadow: 0 1px 14px rgba(250, 247, 242, 0.95);
+  text-shadow: 0 1px 14px rgba(250, 246, 241, 0.95);
 }
 
 .sur-titre {
@@ -120,7 +125,7 @@ a { color: var(--or-fonce); }
   color: var(--encre);
 }
 
-.hero h1 .et { color: var(--or); font-style: italic; font-weight: 400; }
+.hero h1 .et { color: var(--brun); font-style: normal; font-weight: 400; }
 
 .date-lieu { font-size: 1.15rem; color: var(--doux); margin: 0 0 2rem; }
 
@@ -132,7 +137,7 @@ a { color: var(--or-fonce); }
 }
 
 .unite {
-  background: var(--papier);
+  background: var(--blanc);
   border: 1px solid var(--ligne);
   border-radius: 14px;
   box-shadow: var(--ombre);
@@ -142,9 +147,9 @@ a { color: var(--or-fonce); }
 
 .valeur {
   display: block;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: Lora, "Playfair Display", Georgia, serif;
   font-size: 1.9rem;
-  color: var(--or-fonce);
+  color: var(--brun);
 }
 
 .etiquette {
@@ -168,22 +173,22 @@ a { color: var(--or-fonce); }
 }
 
 .bouton-principal {
-  background: var(--or);
+  background: var(--rouge);
   color: #fff;
-  border-color: var(--or);
+  border-color: var(--rouge);
 }
 
-.bouton-principal:hover { background: var(--or-fonce); border-color: var(--or-fonce); }
+.bouton-principal:hover { background: var(--rouge-fonce); border-color: var(--rouge-fonce); }
 
 .bouton:disabled { opacity: 0.6; cursor: wait; }
 
 .bouton-secondaire {
   background: transparent;
-  color: var(--or-fonce);
-  border-color: var(--or);
+  color: var(--rouge);
+  border-color: var(--rouge);
 }
 
-.bouton-secondaire:hover { background: rgba(176, 141, 62, 0.1); }
+.bouton-secondaire:hover { background: rgba(181, 49, 42, 0.08); }
 
 .section {
   max-width: 1000px;
@@ -191,7 +196,7 @@ a { color: var(--or-fonce); }
   padding: 4.5rem 1.5rem;
 }
 
-.section-alternee { max-width: none; background: var(--papier); }
+.section-alternee { max-width: none; background: var(--blanc); }
 .section-alternee > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
 
 .section h2 {
@@ -229,9 +234,9 @@ a { color: var(--or-fonce); }
 }
 
 .etape .heure {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: Lora, "Playfair Display", Georgia, serif;
   font-size: 1.05rem;
-  color: var(--or-fonce);
+  color: var(--brun);
   text-align: right;
   padding-top: 0.15rem;
 }
@@ -244,12 +249,12 @@ a { color: var(--or-fonce); }
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--or);
-  border: 2px solid var(--ivoire);
+  background: var(--rouge);
+  border: 2px solid var(--sable-clair);
 }
 
 .etape .contenu {
-  background: var(--papier);
+  background: var(--blanc);
   border: 1px solid var(--ligne);
   border-radius: 14px;
   padding: 1rem 1.2rem;
@@ -259,7 +264,7 @@ a { color: var(--or-fonce); }
 .section:not(.section-alternee) .etape .contenu { background: #fff; }
 
 .etape h3 { margin: 0 0 0.2rem; font-size: 1.25rem; }
-.etape .lieu-etape { color: var(--or-fonce); font-size: 0.92rem; font-weight: 500; }
+.etape .lieu-etape { color: var(--rouge); font-size: 0.92rem; font-weight: 500; }
 .etape .detail { margin: 0.35rem 0 0; color: var(--doux); }
 
 .cartes {
@@ -271,7 +276,7 @@ a { color: var(--or-fonce); }
 }
 
 .carte {
-  background: var(--ivoire);
+  background: var(--sable-clair);
   border: 1px solid var(--ligne);
   border-radius: 16px;
   padding: 1.4rem 1.6rem;
@@ -280,14 +285,14 @@ a { color: var(--or-fonce); }
 
 .section:not(.section-alternee) .carte { background: #fff; }
 
-.carte h3 { margin: 0 0 0.5rem; color: var(--or-fonce); }
+.carte h3 { margin: 0 0 0.5rem; color: var(--brun); }
 .carte p { margin: 0 0 0.4rem; }
 
 .formulaire {
   position: relative;
   max-width: 640px;
   margin: 0 auto;
-  background: var(--papier);
+  background: var(--blanc);
   border: 1px solid var(--ligne);
   border-radius: 18px;
   box-shadow: var(--ombre);
@@ -320,11 +325,11 @@ a { color: var(--or-fonce); }
 }
 
 .champ input:focus, .champ textarea:focus {
-  outline: 2px solid rgba(176, 141, 62, 0.45);
-  border-color: var(--or);
+  outline: 2px solid rgba(181, 49, 42, 0.35);
+  border-color: var(--rouge);
 }
 
-.section-alternee .formulaire { background: var(--ivoire); }
+.section-alternee .formulaire { background: var(--sable-clair); }
 
 .radio { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; }
 
@@ -338,7 +343,7 @@ a { color: var(--or-fonce); }
   margin: 0;
   padding: 1rem 1.5rem;
   text-align: center;
-  background: #fff4d6;
+  background: #fbe9e7;
   border-bottom: 1px solid var(--ligne);
 }
 
@@ -348,12 +353,12 @@ a { color: var(--or-fonce); }
   text-align: center;
   padding: 2.5rem 1.5rem;
   border-top: 1px solid var(--ligne);
-  background: var(--papier);
+  background: var(--blanc);
 }
 
 .pied p { margin: 0.2rem 0; }
 .pied .petit { color: var(--doux); font-size: 0.9rem; }
-#pied-noms { font-family: "Playfair Display", Georgia, serif; font-size: 1.2rem; }
+#pied-noms { font-family: Lora, "Playfair Display", Georgia, serif; font-size: 1.2rem; }
 
 .liste-bateaux { margin: 0.2rem 0 0; padding-left: 1.1rem; }
 .liste-bateaux li { margin-bottom: 0.45rem; }
@@ -394,7 +399,7 @@ a { color: var(--or-fonce); }
     right: 0;
     flex-direction: column;
     gap: 0;
-    background: var(--papier);
+    background: var(--blanc);
     border-bottom: 1px solid var(--ligne);
     padding: 0.5rem 0;
   }
@@ -433,15 +438,15 @@ a { color: var(--or-fonce); }
   padding: 1.6rem 1.8rem;
   text-align: center;
   background: #fff;
-  border: 1px dashed var(--or);
+  border: 1px dashed var(--rouge);
   border-radius: 16px;
   color: var(--doux);
 }
 .en-construction p { margin: 0; }
 .en-construction-titre {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: Lora, "Playfair Display", Georgia, serif;
   font-size: 1.35rem;
-  color: var(--or-fonce);
+  color: var(--brun);
   margin-bottom: 0.4rem !important;
 }
 
