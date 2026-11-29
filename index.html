@@ -27,7 +27,7 @@
         <li><a href="#organisation">Organisation</a></li>
         <li><a href="#carte">Carte</a></li>
         <li><a href="#hebergement">Hébergement</a></li>
-        <li><a href="rsvp.html">RSVP</a></li>
+        <li><a href="#rsvp">RSVP</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -47,7 +47,7 @@
         <div class="unite"><span class="valeur" id="cb-secondes">–</span><span class="etiquette">secondes</span></div>
       </div>
       <div class="actions-hero">
-        <a class="bouton bouton-principal" href="rsvp.html">Confirmer ma présence</a>
+        <a class="bouton bouton-principal" href="#rsvp">Confirmer ma présence</a>
         <a class="bouton bouton-secondaire" id="lien-calendrier" href="#" target="_blank" rel="noopener">Ajouter à mon agenda</a>
       </div>
     </section>
@@ -77,7 +77,12 @@
     <section id="carte" class="section section-alternee">
       <h2>Carte de l'île</h2>
       <p class="introduction">Embarcadère de l'île d'Aix et port de Fouras (pointe de la Fumée), point de départ des bateaux.</p>
-      <div class="carte-carte"><iframe id="iframe-carte" title="Carte de l'île d'Aix et de Fouras" loading="lazy" allowfullscreen></iframe></div>
+      <figure class="carte-illustree">
+        <a href="assets/carte-ile-d-aix-2000.jpg" target="_blank" rel="noopener">
+          <img src="assets/carte-ile-d-aix-1000.jpg" srcset="assets/carte-ile-d-aix-1000.jpg 1000w, assets/carte-ile-d-aix-2000.jpg 2000w" sizes="(max-width: 1048px) calc(100vw - 48px), 1000px" width="1000" height="1300" loading="lazy" decoding="async" alt="Carte illustrée pour venir sur l'île d'Aix : bateau depuis le Vieux-Port de La Rochelle (environ 1 h, gare SNCF à 10–15 min à pied) et bac depuis Fouras, pointe de la Fumée (environ 20 min, parking à l'embarcadère, pas de voiture sur l'île). Sur l'île : le port, le village, la plage de l'anse de la Croix et le dîner aux Paillotes.">
+        </a>
+        <figcaption>Touchez ou cliquez sur la carte pour l'ouvrir en grand.</figcaption>
+      </figure>
     </section>
 
     <section id="hebergement" class="section">
@@ -94,6 +99,46 @@
         <button type="button" class="bouton bouton-secondaire" id="bouton-telephones">Afficher nos numéros</button>
         <p class="liste-telephones" id="liste-telephones" hidden></p>
       </div>
+    </section>
+
+    <section id="rsvp" class="section">
+      <h2>Répondez-nous (RSVP)</h2>
+      <p class="introduction">Merci de confirmer votre présence avant le <strong id="date-limite"></strong>. Le formulaire envoie directement votre réponse par e-mail — si cela échoue, il ouvre votre client e-mail avec la réponse pré-remplie.</p>
+      <form id="formulaire-rsvp" class="formulaire" novalidate>
+        <div class="champ">
+          <label for="nom">Votre nom complet *</label>
+          <input type="text" id="nom" name="nom" required autocomplete="name">
+        </div>
+        <div class="champ">
+          <label for="email">Votre e-mail *</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div class="champ">
+          <label for="nombre">Nombre de personnes (vous compris) *</label>
+          <input type="number" id="nombre" name="nombre" min="1" max="10" value="1" required>
+        </div>
+        <fieldset class="champ">
+          <legend>Serez-vous des nôtres ? *</legend>
+          <label class="radio"><input type="radio" name="presence" value="oui" required> Oui, avec joie</label>
+          <label class="radio"><input type="radio" name="presence" value="non"> Non, hélas</label>
+        </fieldset>
+        <div class="champ">
+          <label for="restrictions">Allergies ou régimes alimentaires</label>
+          <textarea id="restrictions" name="restrictions" rows="2" placeholder="Précisez ici toute allergie ou préférence (végétarien, sans gluten, etc.)"></textarea>
+        </div>
+        <div class="champ">
+          <label for="message">Un mot pour les mariés</label>
+          <textarea id="message" name="message" rows="3" placeholder="Félicitations, conseils, anecdote…"></textarea>
+        </div>
+        <div class="pot-de-miel" aria-hidden="true">
+          <label for="_honey">Ne pas remplir ce champ</label>
+          <input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="bouton bouton-principal" id="bouton-envoyer">Envoyer ma réponse</button>
+        <p class="aide" id="aide-rsvp"></p>
+        <p class="aide" id="statut-rsvp" role="status"></p>
+        <p class="aide"><a id="lien-mailto-secours" href="#" hidden>Ouvrir mon client e-mail à la place</a></p>
+      </form>
     </section>
   </main>
 
