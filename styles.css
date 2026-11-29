@@ -98,12 +98,10 @@ a:hover { color: var(--rouge); }
   text-align: center;
   padding: 4rem 1.5rem;
   background-color: var(--sable-clair);
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
-    linear-gradient(180deg, rgba(250, 246, 241, 0.42) 0%, rgba(250, 246, 241, 0.1) 50%, rgba(250, 246, 241, 0.45) 100%),
-    url("assets/hero-ile-d-aix.jpg");
-  background-size: cover, cover, cover;
-  background-position: center, center, center;
+  /* Photo sans voile ; le halo clair autour du texte garde la lisibilité. */
+  background-image: url("assets/hero-ile-d-aix.jpg");
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
 }
 
@@ -483,9 +481,14 @@ a:hover { color: var(--rouge); }
     justify-content: flex-start;
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
-    /* Photo légèrement agrandie et remontée : le compte à rebours tombe sur la plage. */
-    background-size: cover, cover, auto 100%;
-    background-position: center, center, 14% 100%;
+    /* Photo dézoomée (90 % de la hauteur), calée en haut ; dessous, le sable est prolongé
+       avec la couleur du bas de la photo, en fondu pour éviter un raccord visible. */
+    background-color: #ac9a7a;
+    background-image:
+      linear-gradient(180deg, rgba(172, 154, 122, 0) 82%, #ac9a7a 90%),
+      url("assets/hero-ile-d-aix.jpg");
+    background-size: cover, auto 90%;
+    background-position: center, 14% 0%;
   }
   .hero .compte-a-rebours { margin-top: auto; }
 }
@@ -516,3 +519,7 @@ a:hover { color: var(--rouge); }
   .section-alternee > .venir-grille { max-width: 1200px; }
   .venir-grille { grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr); }
 }
+
+/* Sans voile sur la photo : le bouton secondaire de l'accueil garde un fond clair pour rester lisible. */
+.hero .bouton-secondaire { background: rgba(255, 253, 248, 0.88); }
+.hero .bouton-secondaire:hover { background: #ffffff; }
