@@ -9,7 +9,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Adèle &amp; Thibault se marient">
   <meta property="og:description" content="Le 12 juin 2027 sur l'île d'Aix. Toutes les informations et le formulaire de réponse.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%225 4 54 56%22%3E%3Cline x1=%226%22 y1=%2258%22 x2=%2258%22 y2=%2258%22 stroke=%22%23b08d3e%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3Cg stroke=%22%232e2a26%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22%3E%3Cpolygon points=%2216,58 28,58 26.5,25 17.5,25%22 fill=%22%23fff%22/%3E%3Cpolygon points=%2217.5,25 26.5,25 26.8,31 17.2,31%22 fill=%22%23c0392b%22/%3E%3Crect x=%2215.5%22 y=%2222%22 width=%2213%22 height=%223%22 fill=%22%23c0392b%22/%3E%3Crect x=%2218.5%22 y=%2214%22 width=%227%22 height=%228%22 fill=%22%23ffe08a%22/%3E%3Cpath d=%22M17.5 14 Q22 6 26.5 14 Z%22 fill=%22%23c0392b%22/%3E%3Cpolygon points=%2236,58 48,58 46.5,25 37.5,25%22 fill=%22%23fff%22/%3E%3Cpolygon points=%2237.5,25 46.5,25 46.8,31 37.2,31%22 fill=%22%23c0392b%22/%3E%3Crect x=%2235.5%22 y=%2222%22 width=%2213%22 height=%223%22 fill=%22%23c0392b%22/%3E%3Crect x=%2238.5%22 y=%2214%22 width=%227%22 height=%228%22 fill=%22%23ffe08a%22/%3E%3Cpath d=%22M37.5 14 Q42 6 46.5 14 Z%22 fill=%22%23c0392b%22/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
 <body>
   <header class="barre">
     <nav class="navigation" aria-label="Navigation principale">
-      <a class="marque" href="#accueil" id="marque">💍</a>
+      <a class="marque" href="#accueil" id="marque" aria-label="Accueil — les phares de l'île d'Aix"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="5 4 54 56"><line x1="6" y1="58" x2="58" y2="58" stroke="#b08d3e" stroke-width="2.5" stroke-linecap="round"/><g stroke="#2e2a26" stroke-width="1.6" stroke-linejoin="round"><polygon points="16,58 28,58 26.5,25 17.5,25" fill="#fff"/><polygon points="17.5,25 26.5,25 26.8,31 17.2,31" fill="#c0392b"/><rect x="15.5" y="22" width="13" height="3" fill="#c0392b"/><rect x="18.5" y="14" width="7" height="8" fill="#ffe08a"/><path d="M17.5 14 Q22 6 26.5 14 Z" fill="#c0392b"/><polygon points="36,58 48,58 46.5,25 37.5,25" fill="#fff"/><polygon points="37.5,25 46.5,25 46.8,31 37.2,31" fill="#c0392b"/><rect x="35.5" y="22" width="13" height="3" fill="#c0392b"/><rect x="38.5" y="14" width="7" height="8" fill="#ffe08a"/><path d="M37.5 14 Q42 6 46.5 14 Z" fill="#c0392b"/></g></svg></a>
       <button class="bouton-menu" id="bouton-menu" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
       <ul class="liens" id="liens">
         <li><a href="#accueil">Accueil</a></li>
@@ -54,7 +54,11 @@
 
     <section id="organisation" class="section">
       <h2>Organisation de la journée</h2>
-      <p class="introduction">Voici le déroulé de notre journée. Nous avons hâte de la partager avec vous.</p>
+      <p class="introduction" id="intro-programme">Voici le déroulé de notre journée. Nous avons hâte de la partager avec vous.</p>
+      <div class="en-construction" id="programme-en-construction" hidden>
+        <p class="en-construction-titre">Programme en construction</p>
+        <p>Le déroulé détaillé de la journée sera publié ici très bientôt. Revenez nous voir !</p>
+      </div>
       <ol class="programme" id="liste-programme"></ol>
       <div class="cartes">
         <article class="carte">
