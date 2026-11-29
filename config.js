@@ -20,7 +20,6 @@ const CONFIG = {
     { nom: "Thibault", numero: ["+33", "6", "06", "84", "26", "38"] }
   ],
   dateLimiteRsvp: "30 avril 2027",
-  dressCode: "Tenue de cérémonie. Le blanc et le doré sont réservés aux mariés.",
   // true : le programme ci-dessous est conservé mais pas affiché ; un message « en construction » le remplace.
   // Passez à false pour afficher le programme.
   programmeEnConstruction: true,
