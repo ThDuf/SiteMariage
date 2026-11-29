@@ -19,7 +19,7 @@ const CONFIG = {
     { nom: "Adèle", numero: ["+33", "6", "72", "92", "14", "96"] },
     { nom: "Thibault", numero: ["+33", "6", "06", "84", "26", "38"] }
   ],
-  dateLimiteRsvp: "30 avril 2027",
+  dateLimiteRsvp: "31 janvier 2027",
   // true : le programme ci-dessous est conservé mais pas affiché ; un message « en construction » le remplace.
   // Passez à false pour afficher le programme.
   programmeEnConstruction: true,
