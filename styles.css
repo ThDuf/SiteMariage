@@ -100,15 +100,15 @@ a:hover { color: var(--rouge); }
   background-color: var(--sable-clair);
   background-image:
     radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
-    linear-gradient(180deg, rgba(250, 246, 241, 0.88) 0%, rgba(250, 246, 241, 0.55) 50%, rgba(250, 246, 241, 0.9) 100%),
+    linear-gradient(180deg, rgba(250, 246, 241, 0.72) 0%, rgba(250, 246, 241, 0.32) 50%, rgba(250, 246, 241, 0.78) 100%),
     url("assets/hero-ile-d-aix.jpg");
   background-size: cover, cover, cover;
   background-position: center, center, center;
   background-repeat: no-repeat;
 }
 
-.hero h1, .sur-titre, .date-lieu {
-  text-shadow: 0 1px 14px rgba(250, 246, 241, 0.95);
+.hero h1, .sur-titre, .date-lieu, .compte-a-rebours {
+  text-shadow: 0 0 2px rgba(250, 246, 241, 0.9), 0 1px 14px rgba(250, 246, 241, 0.95);
 }
 
 .sur-titre {
@@ -122,12 +122,15 @@ a:hover { color: var(--rouge); }
 .hero h1 {
   font-size: clamp(2.6rem, 7vw, 4.6rem);
   margin: 0 0 1.2rem;
-  color: var(--encre);
+  color: var(--brun);
 }
 
-.hero h1 .et { color: var(--brun); font-style: normal; font-weight: 400; }
+.hero h1 .et { color: var(--rouge); font-style: normal; font-weight: 400; }
 
-.date-lieu { font-size: 1.15rem; color: var(--doux); margin: 0 0 2rem; }
+.date-lieu { font-size: 1.15rem; color: var(--brun); font-weight: 500; margin: 0 0 2rem; }
+@media (min-width: 701px) {
+  .date-lieu { font-size: 1.5rem; line-height: 1.45; }
+}
 
 .compte-a-rebours {
   display: flex;
@@ -137,26 +140,24 @@ a:hover { color: var(--rouge); }
 }
 
 .unite {
-  background: var(--blanc);
-  border: 1px solid var(--ligne);
-  border-radius: 14px;
-  box-shadow: var(--ombre);
-  padding: 0.8rem 1.1rem;
+  padding: 0.4rem 0.8rem;
   min-width: 86px;
 }
 
 .valeur {
   display: block;
   font-family: Lora, "Playfair Display", Georgia, serif;
-  font-size: 1.9rem;
+  font-size: 2.3rem;
+  line-height: 1.1;
   color: var(--brun);
 }
 
 .etiquette {
   font-size: 0.75rem;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--doux);
+  color: var(--brun);
 }
 
 .actions-hero { display: flex; gap: 0.9rem; flex-wrap: wrap; justify-content: center; }
