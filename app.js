@@ -52,6 +52,8 @@ function renseignerTextes() {
   document.getElementById("lieu-affiche").textContent = CONFIG.lieu;
   document.getElementById("date-limite").textContent = CONFIG.dateLimiteRsvp;
   document.getElementById("texte-transport").textContent = CONFIG.transport;
+  const velos = document.getElementById("texte-velos");
+  if (CONFIG.velos) velos.textContent = CONFIG.velos; else velos.remove();
   document.getElementById("texte-organisateurs").textContent = CONFIG.organisateurs;
   document.getElementById("pied-noms").textContent = "Le mariage " + de(noms);
   document.title = noms + " se marient";

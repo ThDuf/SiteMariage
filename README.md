@@ -20,7 +20,7 @@ Ouvrez `config.js` et remplacez les valeurs d'exemple :
 - `prenom1`, `prenom2`, `date` (heure française, affichée en heure de Paris pour tous les invités) (format ISO, ex. `2026-06-20T16:00:00+02:00`), `lieu` ;
 - `emailsRsvp` : liste des adresses qui recevront les réponses (le formulaire ouvre le client mail de l'invité avec la réponse pré-remplie, en destinataires multiples) ;
 - `programme` : liste des étapes de la journée (heure, titre, lieu, détail) ; tant que `programmeEnConstruction` vaut `true`, le programme est conservé mais remplacé sur le site par un message « Programme en construction » ;
-- `hebergement` (chaque entrée accepte un champ `lien` optionnel vers le site de réservation), `venirSurIle` (bloc « Venir sur l'île » : départs de Fouras avec horaires et lien vers les horaires officiels, départs de La Rochelle avec les compagnies), `transport`, `lienCarte` (URL de la carte intégrée, ex. Google Maps `output=embed`), `dateLimiteRsvp`.
+- `hebergement` (chaque entrée accepte un champ `lien` optionnel vers le site de réservation), `venirSurIle` (bloc « Venir sur l'île » : départs de Fouras avec horaires et lien vers les horaires officiels, départs de La Rochelle avec les compagnies), `transport`, `velos` (location de vélos, sous « Se déplacer »), `lienCarte` (URL de la carte intégrée, ex. Google Maps `output=embed`), `dateLimiteRsvp`.
 
 Pour changer les couleurs, modifiez les variables CSS en haut de `styles.css` (`--rouge`, `--brun`, `--sable-clair`, etc.).
 
