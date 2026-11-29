@@ -100,7 +100,7 @@ a:hover { color: var(--rouge); }
   background-color: var(--sable-clair);
   background-image:
     radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
-    linear-gradient(180deg, rgba(250, 246, 241, 0.55) 0%, rgba(250, 246, 241, 0.18) 50%, rgba(250, 246, 241, 0.6) 100%),
+    linear-gradient(180deg, rgba(250, 246, 241, 0.42) 0%, rgba(250, 246, 241, 0.1) 50%, rgba(250, 246, 241, 0.45) 100%),
     url("assets/hero-ile-d-aix.jpg");
   background-size: cover, cover, cover;
   background-position: center, center, center;
@@ -484,7 +484,7 @@ a:hover { color: var(--rouge); }
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
     /* Photo légèrement agrandie et remontée : le compte à rebours tombe sur la plage. */
-    background-size: cover, cover, auto 109%;
+    background-size: cover, cover, auto 100%;
     background-position: center, center, 14% 100%;
   }
   .hero .compte-a-rebours { margin-top: auto; }
