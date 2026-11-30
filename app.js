@@ -42,6 +42,24 @@ function siPresent(id, action) {
   return element;
 }
 
+// Titre dont un mot ouvre un lien au clic, sans rien qui le distingue du reste du texte :
+// pas de balise <a> (donc ni curseur main, ni adresse affichée au survol, ni menu « ouvrir le lien »).
+function titreAvecLienCache(partie) {
+  const titre = creer("h4");
+  const cache = partie.lienCache;
+  const position = cache ? partie.titre.indexOf(cache.mot) : -1;
+  if (position < 0) {
+    titre.textContent = partie.titre;
+    return titre;
+  }
+  const mot = creer("span", "mot-cache", cache.mot);
+  mot.addEventListener("click", function () {
+    window.open(cache.url, "_blank", "noopener");
+  });
+  titre.append(partie.titre.slice(0, position), mot, partie.titre.slice(position + cache.mot.length));
+  return titre;
+}
+
 function creerLienExterne(href, texte) {
   const a = creer("a", null, texte);
   a.href = href;
@@ -63,7 +81,7 @@ function renseignerTextes() {
   siPresent("se-deplacer", function (seDeplacer) {
     (CONFIG.seDeplacer || []).forEach(function (partie) {
       const bloc = creer("div", "trajet");
-      bloc.append(creer("h4", null, partie.titre), creer("p", null, partie.texte));
+      bloc.append(titreAvecLienCache(partie), creer("p", null, partie.texte));
       seDeplacer.appendChild(bloc);
     });
   });
