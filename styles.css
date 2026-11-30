@@ -530,3 +530,6 @@ a:hover { color: var(--rouge); }
 .lien-velo { display: inline-flex; vertical-align: middle; margin-left: 0.3rem; color: var(--brun); }
 .lien-velo:hover, .lien-velo:focus-visible { color: var(--rouge); }
 .lien-velo svg { width: 1.35rem; height: 1.35rem; display: block; }
+
+/* Mot cliquable invisible (titre « À vélo ») : rien ne le distingue du texte autour. */
+.mot-cache { cursor: text; -webkit-tap-highlight-color: transparent; }

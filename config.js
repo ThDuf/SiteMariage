@@ -49,6 +49,8 @@ const CONFIG = {
     },
     {
       titre: "À vélo",
+      // Le mot « vélo » du titre ouvre ce lien au clic, sans aucun signe visible de lien.
+      lienCache: { mot: "vélo", url: "https://flamme-rouge-7ncf.onrender.com/?secret=fete-iledaix0627" },
       texte: "Il y a possiblité de louer des vélos mais l'ile fait 3km de long, c'est faisable à pied !"
     }
   ],
