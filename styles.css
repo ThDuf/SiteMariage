@@ -525,3 +525,8 @@ a:hover { color: var(--rouge); }
 /* Sans voile sur la photo : le bouton secondaire de l'accueil garde un fond clair pour rester lisible. */
 .hero .bouton-secondaire { background: rgba(255, 253, 248, 0.88); }
 .hero .bouton-secondaire:hover { background: #ffffff; }
+
+/* Petit vélo cliquable à la fin de la phrase du QR code */
+.lien-velo { display: inline-flex; vertical-align: middle; margin-left: 0.3rem; color: var(--brun); }
+.lien-velo:hover, .lien-velo:focus-visible { color: var(--rouge); }
+.lien-velo svg { width: 1.35rem; height: 1.35rem; display: block; }
