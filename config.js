@@ -54,11 +54,11 @@ const CONFIG = {
     { heure: "23 h 00", titre: "Soirée dansante", lieu: "Lieu précisé prochainement", detail: "Jusqu'au bout de la nuit, avec gâteau de minuit." }
   ],
   hebergement: [
-    { nom: "La maison familiale", adresse: "Île-d'Aix — Place d'Austerlitz", info: "Chambres disponibles pour une seulement nuit (sdb communes).", lien: "https://iledaix.fr/la-maison-familiale" },
-    { nom: "Hôtel Napoléon", adresse: "Rue Gourgaud, Île-d'Aix, 17123", info: "18 chambres au cœur du village", lien: "https://hotel-ile-aix.com/" },
-    { nom: "Logements Chaudet", adresse: "Île-d'Aix", info: "Logements meublés réservés pour les invités du mariage.", lien: "https://www.locations-saisonnieres-iledaix.com/" },
-    { nom: "Pierre & Vacances — Le Fort de la Rade", adresse: "Île-d'Aix, proche du port", info: "Appartements dans l'enceinte fortifiée. Il y a aussi le camping pour les braves...", lien: "https://www.pierreetvacances.com/fr-fr/fp_IXF_location-residence-le-fort-de-la-rade" },
-    { nom: "Location de logements", adresse: "Île-d'Aix", info:"Vous pouvez aussi trouver d'autres logements sur Airbnb ou d'autres sites de location", lien: "https://www.airbnb.fr" } 
+    { nom: "La maison familiale", adresse: "Place d'Austerlitz", info: "Chambres disponibles pour une seulement nuit (sdb communes).", lien: "https://iledaix.fr/la-maison-familiale" },
+    { nom: "Hôtel Napoléon", adresse: "Rue Gourgaud", info: "18 chambres au cœur du village", lien: "https://hotel-ile-aix.com/" },
+    { nom: "Logements Chaudet", adresse: "Un peu partout sur l'ile", info: "Logements meublés réservés pour les invités du mariage.", lien: "https://www.locations-saisonnieres-iledaix.com/" },
+    { nom: "Pierre & Vacances — Le Fort de la Rade", adresse: "Proche du port", info: "Appartements dans l'enceinte fortifiée. Il y a aussi le camping pour les braves...", lien: "https://www.pierreetvacances.com/fr-fr/fp_IXF_location-residence-le-fort-de-la-rade" },
+    { nom: "Location de logements", adresse: "Un peu partout sur l'ile", info:"Vous pouvez aussi trouver d'autres logements sur Airbnb ou d'autres sites de location", lien: "https://www.airbnb.fr" } 
   ],
   // Bloc « Se déplacer » : une sous-partie par mode de déplacement (titre en rouge).
   seDeplacer: [
