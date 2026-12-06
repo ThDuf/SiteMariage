@@ -57,6 +57,9 @@ function titreAvecLienCache(partie) {
     window.open(cache.url, "_blank", "noopener");
   });
   titre.append(partie.titre.slice(0, position), mot, partie.titre.slice(position + cache.mot.length));
+  // Le petit vélo cliquable (modèle dans index.html) se place juste après le titre.
+  const modele = document.getElementById("modele-velo");
+  if (modele) titre.append(" ", modele.content.cloneNode(true));
   return titre;
 }
 
@@ -324,7 +327,11 @@ function afficherPersonnes() {
     const champRestrictions = creerChamp("restrictions-" + n, "Restrictions alimentaires", restrictions);
     champRestrictions.classList.add("champ-restrictions");
 
-    bloc.append(champNom, casePresence, champRestrictions);
+    // La case « Présent(e) » se place sur la ligne du libellé « Nom prénom », à droite.
+    const ligneNom = creer("div", "ligne-nom");
+    ligneNom.append(champNom.querySelector("label"), casePresence);
+    champNom.prepend(ligneNom);
+    bloc.append(champNom, champRestrictions);
     conteneur.appendChild(bloc);
     [nomPrenom, restrictions].forEach(function (champ) {
       if (anciennes[champ.id] !== undefined) champ.value = anciennes[champ.id];

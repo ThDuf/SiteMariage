@@ -612,3 +612,7 @@ a:hover { color: var(--rouge); }
 
 /* Phrase sous le bloc du programme */
 .conseil-programme { margin: 0 auto; max-width: 720px; font-style: italic; }
+
+/* RSVP : libellé « Nom prénom » à gauche, case « Présent(e) » à droite, sur la même ligne */
+.ligne-nom { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.ligne-nom .case-presence { font-weight: 400; }
