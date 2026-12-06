@@ -152,13 +152,14 @@ function remplirProgramme() {
   if (CONFIG.weekEnd && CONFIG.weekEnd.journees && CONFIG.weekEnd.journees.length) {
     liste.hidden = true;
     document.getElementById("intro-programme").textContent = CONFIG.weekEnd.intro;
+    // Timeline : un point par jour, reliés par une ligne verticale à gauche.
     const conteneur = document.getElementById("journees");
     CONFIG.weekEnd.journees.forEach(function (jour) {
-      const carte = creer("article", "carte journee");
-      carte.append(creer("p", "journee-date", jour.date), creer("h3", null, jour.titre), creer("p", null, jour.texte));
-      conteneur.appendChild(carte);
+      const etape = creer("li", "journee");
+      etape.append(creer("p", "journee-date", jour.date), creer("h3", null, jour.titre), creer("p", null, jour.texte));
+      conteneur.appendChild(etape);
     });
-    conteneur.hidden = false;
+    document.getElementById("bloc-programme").hidden = false;
     return;
   }
   if (CONFIG.programmeEnConstruction) {

@@ -552,14 +552,39 @@ a:hover { color: var(--rouge); }
 }
 .personne .champ input[type="text"] { width: 100%; }
 
-/* Section Organisation : un bloc par jour du week-end */
-.journees { margin-bottom: 1.4rem; }
+/* Section Organisation : bloc du programme du week-end, en timeline (ligne verticale à gauche) */
+.bloc-programme { max-width: 720px; margin: 0 auto 1.4rem; padding: 1.8rem 1.8rem 0.6rem; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 2.2rem; position: relative; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 0.45rem;
+  bottom: 1.6rem;
+  width: 2px;
+  background: var(--ligne);
+}
+.journee { position: relative; padding-bottom: 1.4rem; }
+.journee::before {
+  content: "";
+  position: absolute;
+  left: -2.2rem;
+  top: 0.2rem;
+  width: 14px;
+  height: 14px;
+  margin-left: calc(0.55rem - 6px);
+  border-radius: 50%;
+  background: var(--rouge);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px var(--rouge);
+}
+.journee p { margin: 0; }
 .journee-date {
-  margin: 0 0 0.2rem !important;
+  margin-bottom: 0.2rem !important;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--rouge);
 }
-.journee h3 { font-size: 1.4rem; }
+.journee h3 { margin: 0 0 0.3rem; font-size: 1.4rem; color: var(--brun); }
