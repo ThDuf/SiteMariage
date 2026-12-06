@@ -629,11 +629,3 @@ a:hover { color: var(--rouge); }
 }
 .separateur-venir .tilde { font-family: Lora, "Playfair Display", Georgia, serif; font-size: 1.8rem; line-height: 1; color: var(--doux); }
 .separateur-venir svg { width: 2.2rem; height: 1.8rem; display: block; }
-
-/* RSVP : email, adresse et nombre de personnes côte à côte sur ordinateur (formulaire moins long) */
-.rangee-infos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
-@media (min-width: 900px) {
-  .rangee-infos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.8fr); align-items: start; }
-  /* même hauteur de libellé pour les trois champs : les cases restent alignées */
-  .rangee-infos label { min-height: 3.2em; display: flex; align-items: flex-end; }
-}
