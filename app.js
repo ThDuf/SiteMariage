@@ -388,6 +388,7 @@ function envoyerRsvp(evenement) {
   const champs = {
     nom: nomsComplets.join(", "),
     email: formulaire.email.value.trim(),
+    adresse_postale: formulaire.adresse.value.trim() || "—",
     nombre_personnes: String(presents.length),
     presence: presence,
     allergies_regimes: restrictions.join(" ; ") || "—",
@@ -402,6 +403,7 @@ function envoyerRsvp(evenement) {
   });
   const lignes = [
     "E-mail du groupe : " + champs.email,
+    "Adresse postale : " + champs.adresse_postale,
     "Présence : " + champs.presence,
     "Nombre de personnes présentes : " + presents.length + " sur " + personnes.length
   ].concat(personnes.map(function (p, index) {
