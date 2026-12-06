@@ -611,4 +611,4 @@ a:hover { color: var(--rouge); }
 }
 
 /* Phrase sous le bloc du programme */
-.conseil-programme { margin: 0 auto; max-width: 720px; }
+.conseil-programme { margin: 0 auto; max-width: 720px; font-style: italic; }
