@@ -243,7 +243,7 @@ function ouvrirClientMail(sujet, lignes) {
     "&body=" + encodeURIComponent(lignes.join("\n"));
 }
 
-// Une section « Personne N » (prénom, nom, restrictions alimentaires) par personne du groupe.
+// Une section « Personne N » par personne du groupe : nom prénom, case « Présent(e) » et restrictions alimentaires.
 // Les valeurs déjà saisies sont conservées quand on change le nombre de personnes.
 const NOMBRE_MAX_PERSONNES = 10;
 
@@ -256,43 +256,62 @@ function creerChamp(id, libelle, element) {
   return champ;
 }
 
+function reponseGroupe(formulaire) {
+  return (formulaire.querySelector('input[name="presence"]:checked') || {}).value || "";
+}
+
+// Les restrictions alimentaires ne sont demandées que pour les personnes cochées « Présent(e) ».
+function majRestrictions() {
+  document.querySelectorAll("#personnes-rsvp .personne").forEach(function (bloc) {
+    const present = bloc.querySelector(".case-presence input").checked;
+    bloc.querySelector(".champ-restrictions").hidden = !present;
+  });
+}
+
 function afficherPersonnes() {
   const formulaire = document.getElementById("formulaire-rsvp");
   const conteneur = document.getElementById("personnes-rsvp");
   if (!formulaire || !conteneur) return;
   const nombre = Math.min(NOMBRE_MAX_PERSONNES, Math.max(1, parseInt(formulaire.nombre.value, 10) || 1));
-  const absent = (formulaire.querySelector('input[name="presence"]:checked') || {}).value === "non";
+  // Une nouvelle personne est cochée si le groupe a répondu « Oui ».
+  const cocheParDefaut = reponseGroupe(formulaire) === "oui";
 
   const anciennes = {};
-  conteneur.querySelectorAll("input, textarea").forEach(function (champ) { anciennes[champ.id] = champ.value; });
+  conteneur.querySelectorAll("input, textarea").forEach(function (champ) {
+    anciennes[champ.id] = champ.type === "checkbox" ? champ.checked : champ.value;
+  });
   conteneur.textContent = "";
 
   for (let n = 1; n <= nombre; n++) {
     const bloc = creer("fieldset", "personne");
     bloc.appendChild(creer("legend", null, "Personne " + n));
 
-    const prenom = creer("input");
-    prenom.type = "text"; prenom.name = "prenom-" + n; prenom.required = true;
-    if (n === 1) prenom.autocomplete = "given-name";
-    const nom = creer("input");
-    nom.type = "text"; nom.name = "nom-" + n; nom.required = true;
-    if (n === 1) nom.autocomplete = "family-name";
-    const identite = creer("div", "personne-identite");
-    identite.append(creerChamp("prenom-" + n, "Prénom *", prenom), creerChamp("nom-" + n, "Nom *", nom));
+    const nomPrenom = creer("input");
+    nomPrenom.type = "text"; nomPrenom.name = "nom-prenom-" + n; nomPrenom.required = true;
+    if (n === 1) nomPrenom.autocomplete = "name";
+    const champNom = creerChamp("nom-prenom-" + n, "Nom prénom *", nomPrenom);
+
+    const presente = creer("input");
+    presente.type = "checkbox"; presente.name = "present-" + n; presente.id = "present-" + n;
+    presente.checked = anciennes[presente.id] !== undefined ? anciennes[presente.id] : cocheParDefaut;
+    presente.addEventListener("change", majRestrictions);
+    const casePresence = creer("label", "radio case-presence");
+    casePresence.append(presente, " Présent(e)");
 
     const restrictions = creer("textarea");
     restrictions.name = "restrictions-" + n;
     restrictions.rows = 2;
     restrictions.placeholder = "Allergies, régimes, etc...";
     const champRestrictions = creerChamp("restrictions-" + n, "Restrictions alimentaires", restrictions);
-    champRestrictions.hidden = absent;
+    champRestrictions.classList.add("champ-restrictions");
 
-    bloc.append(identite, champRestrictions);
+    bloc.append(champNom, casePresence, champRestrictions);
     conteneur.appendChild(bloc);
-    [prenom, nom, restrictions].forEach(function (champ) {
+    [nomPrenom, restrictions].forEach(function (champ) {
       if (anciennes[champ.id] !== undefined) champ.value = anciennes[champ.id];
     });
   }
+  majRestrictions();
 }
 
 function gererPersonnes() {
@@ -300,9 +319,14 @@ function gererPersonnes() {
   if (!formulaire) return;
   afficherPersonnes();
   formulaire.nombre.addEventListener("input", afficherPersonnes);
-  // Si le groupe ne vient pas, les restrictions alimentaires n'ont pas de sens : on les masque.
+  // Réponse du groupe : « Oui » coche tout le monde, « Non » décoche tout le monde ;
+  // chaque case peut ensuite être changée individuellement.
   formulaire.querySelectorAll('input[name="presence"]').forEach(function (radio) {
-    radio.addEventListener("change", afficherPersonnes);
+    radio.addEventListener("change", function () {
+      const oui = reponseGroupe(formulaire) === "oui";
+      formulaire.querySelectorAll("#personnes-rsvp .case-presence input").forEach(function (c) { c.checked = oui; });
+      majRestrictions();
+    });
   });
   formulaire.addEventListener("reset", function () {
     setTimeout(function () {
@@ -312,15 +336,16 @@ function gererPersonnes() {
   });
 }
 
-// Liste des personnes saisies : [{ prenom, nom, restrictions }]
-function lirePersonnes(formulaire, absent) {
+// Liste des personnes saisies : [{ nom, present, restrictions }]
+function lirePersonnes(formulaire) {
   const nombre = formulaire.querySelectorAll("#personnes-rsvp .personne").length;
   const personnes = [];
   for (let n = 1; n <= nombre; n++) {
+    const present = formulaire["present-" + n].checked;
     personnes.push({
-      prenom: formulaire["prenom-" + n].value.trim(),
-      nom: formulaire["nom-" + n].value.trim(),
-      restrictions: absent ? "" : formulaire["restrictions-" + n].value.trim()
+      nom: formulaire["nom-prenom-" + n].value.trim(),
+      present: present,
+      restrictions: present ? formulaire["restrictions-" + n].value.trim() : ""
     });
   }
   return personnes;
@@ -354,31 +379,33 @@ function envoyerRsvp(evenement) {
   }
 
   const presence = formulaire.querySelector('input[name="presence"]:checked').value;
-  const personnes = lirePersonnes(formulaire, presence === "non");
-  const nomsComplets = personnes.map(function (p) { return p.prenom + " " + p.nom; });
-  const restrictions = personnes
+  const personnes = lirePersonnes(formulaire);
+  const presents = personnes.filter(function (p) { return p.present; });
+  const nomsComplets = personnes.map(function (p) { return p.nom; });
+  const restrictions = presents
     .filter(function (p) { return p.restrictions; })
-    .map(function (p) { return p.prenom + " " + p.nom + " : " + p.restrictions; });
+    .map(function (p) { return p.nom + " : " + p.restrictions; });
   const champs = {
     nom: nomsComplets.join(", "),
     email: formulaire.email.value.trim(),
-    nombre_personnes: presence === "non" ? "0" : String(personnes.length),
+    nombre_personnes: String(presents.length),
     presence: presence,
     allergies_regimes: restrictions.join(" ; ") || "—",
     message: formulaire.message.value.trim() || "—"
   };
+  function decrire(p) {
+    return p.nom + (p.present ? " — présent(e) — restrictions : " + (p.restrictions || "aucune") : " — absent(e)");
+  }
   // Une ligne par personne dans l'e-mail (FormSubmit affiche chaque champ dans son tableau).
   personnes.forEach(function (p, index) {
-    champs["personne_" + (index + 1)] = p.prenom + " " + p.nom +
-      (presence === "non" ? "" : " — restrictions : " + (p.restrictions || "aucune"));
+    champs["personne_" + (index + 1)] = decrire(p);
   });
   const lignes = [
     "E-mail du groupe : " + champs.email,
     "Présence : " + champs.presence,
-    "Nombre de personnes : " + personnes.length
+    "Nombre de personnes présentes : " + presents.length + " sur " + personnes.length
   ].concat(personnes.map(function (p, index) {
-    return "Personne " + (index + 1) + " : " + p.prenom + " " + p.nom +
-      (presence === "non" ? "" : " — restrictions alimentaires : " + (p.restrictions || "aucune"));
+    return "Personne " + (index + 1) + " : " + decrire(p);
   }), ["Message : " + champs.message]);
   const sujet = "RSVP mariage " + de(CONFIG.prenom1 + " & " + CONFIG.prenom2) + " – " + nomsComplets[0] +
     (personnes.length > 1 ? " (+" + (personnes.length - 1) + ")" : "");
