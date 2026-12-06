@@ -596,5 +596,16 @@ a:hover { color: var(--rouge); }
   .personnes-rsvp { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
 
-/* Section « Venir sur l'île » : la carte et, dessous, le bloc « Se déplacer sur l'île » */
-.venir-colonne { display: grid; gap: 1.6rem; min-width: 0; }
+
+/* Section « Venir sur l'île » sur ordinateur :
+   ligne 1 = carte illustrée | Venir sur l'île ; ligne 2 = Se déplacer sur l'île | Google Maps.
+   Sur téléphone : carte, Se déplacer, Venir, Google Maps. */
+.venir-gmaps { margin: 0; }
+.venir-gmaps iframe { height: 260px; }
+@media (min-width: 900px) {
+  .venir-carte { grid-column: 1; grid-row: 1; }
+  .venir-infos { grid-column: 2; grid-row: 1; }
+  .venir-deplacer { grid-column: 1; grid-row: 2; }
+  .venir-gmaps { grid-column: 2; grid-row: 2; align-self: stretch; display: flex; }
+  .venir-gmaps iframe { height: auto; min-height: 240px; flex: 1; }
+}
