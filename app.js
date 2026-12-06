@@ -283,7 +283,7 @@ function afficherPersonnes() {
     const restrictions = creer("textarea");
     restrictions.name = "restrictions-" + n;
     restrictions.rows = 2;
-    restrictions.placeholder = "Allergies, régime (végétarien, sans gluten, etc.)";
+    restrictions.placeholder = "Allergies, régimes, etc...";
     const champRestrictions = creerChamp("restrictions-" + n, "Restrictions alimentaires", restrictions);
     champRestrictions.hidden = absent;
 
