@@ -47,11 +47,11 @@ const CONFIG = {
   },
   // Lieux à préciser : remplacez "lieu" et "detail" par les informations définitives.
   programme: [
-    { heure: "15 h 30", titre: "Accueil des invités", lieu: "Île-d'Aix — lieu précisé prochainement", detail: "Merci d'arriver 30 minutes avant le début de la cérémonie. Pensez à l'horaire du bateau depuis Fouras." },
-    { heure: "16 h 00", titre: "Cérémonie civile", lieu: "Lieu précisé prochainement", detail: "Merci de vous munir d'une pièce d'identité." },
-    { heure: "17 h 30", titre: "Cocktail de bienvenue", lieu: "Lieu précisé prochainement", detail: "Vin d'honneur et photos de groupe." },
-    { heure: "20 h 00", titre: "Dîner de fête", lieu: "Lieu précisé prochainement", detail: "Menu servi à table, avec options végétariennes sur demande." },
-    { heure: "23 h 00", titre: "Soirée dansante", lieu: "Lieu précisé prochainement", detail: "Jusqu'au bout de la nuit, avec gâteau de minuit." }
+    { heure: "15:30", titre: "Accueil des invités", lieu: "Île-d'Aix — lieu précisé prochainement", detail: "Merci d'arriver 30 minutes avant le début de la cérémonie. Pensez à l'horaire du bateau depuis Fouras." },
+    { heure: "16:00", titre: "Cérémonie civile", lieu: "Lieu précisé prochainement", detail: "Merci de vous munir d'une pièce d'identité." },
+    { heure: "17:30", titre: "Cocktail de bienvenue", lieu: "Lieu précisé prochainement", detail: "Vin d'honneur et photos de groupe." },
+    { heure: "20:00", titre: "Dîner de fête", lieu: "Lieu précisé prochainement", detail: "Menu servi à table, avec options végétariennes sur demande." },
+    { heure: "23:00", titre: "Soirée dansante", lieu: "Lieu précisé prochainement", detail: "Jusqu'au bout de la nuit, avec gâteau de minuit." }
   ],
   hebergement: [
     { nom: "La maison familiale", adresse: "Place d'Austerlitz", info: "Chambres disponibles pour une seulement nuit (sdb communes).", lien: "https://iledaix.fr/la-maison-familiale" },
@@ -79,8 +79,8 @@ const CONFIG = {
       titre: "Depuis Fouras (pointe de la Fumée)",
       traversee: "traversée d'environ 20 minutes.",
       infos: [
-        "Vendredi soir : dernier départ de Fouras à 18 h 45.",
-        "Samedi matin : Premier départ 8 h 15 puis 10 h 15, 11 h 30, 14 h 45."
+        "Vendredi soir : dernier départ de Fouras à 18:45.",
+        "Samedi matin : Premier départ 08:15 puis 10:15, 11:30, 14:45."
       ],
       lien: { texte: "Horaires et réservation du bateau Fouras – Île d'Aix", url: "https://www.liaison-maritime-fouras-aix.com/horaires/" }
     },
