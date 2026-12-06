@@ -593,3 +593,6 @@ a:hover { color: var(--rouge); }
 @media (min-width: 900px) {
   .section.section-alternee > .formulaire { max-width: 1280px; }
 }
+
+/* Section « Venir sur l'île » : la carte et, dessous, le bloc « Se déplacer sur l'île » */
+.venir-colonne { display: grid; gap: 1.6rem; min-width: 0; }
