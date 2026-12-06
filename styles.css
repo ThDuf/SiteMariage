@@ -609,3 +609,6 @@ a:hover { color: var(--rouge); }
   .venir-gmaps { grid-column: 2; grid-row: 2; align-self: stretch; display: flex; }
   .venir-gmaps iframe { height: auto; min-height: 240px; flex: 1; }
 }
+
+/* Phrase sous le bloc du programme */
+.conseil-programme { margin: 0 auto; max-width: 720px; }

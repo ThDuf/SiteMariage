@@ -30,6 +30,8 @@ const CONFIG = {
   // « Programme en construction » ; le programme détaillé ci-dessous reste gardé en mémoire.
   weekEnd: {
     intro: "Nous avons hâte de partager ce week-end avec vous\u00a0! Les horaires précis vous seront donnés sur le faire-part.",
+    // Phrase affichée sous le bloc du programme.
+    conseil: "L'organisation précise vous sera communiquée avec le faire-part. Nous vous conseillons d'arriver dès le vendredi soir pour profiter pleinement de l'île\u00a0!",
     journees: [
       {
         titre: "La cérémonie",

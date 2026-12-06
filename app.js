@@ -160,6 +160,11 @@ function remplirProgramme() {
       conteneur.appendChild(etape);
     });
     document.getElementById("bloc-programme").hidden = false;
+    if (CONFIG.weekEnd.conseil) {
+      const conseil = document.getElementById("conseil-programme");
+      conseil.textContent = CONFIG.weekEnd.conseil;
+      conseil.hidden = false;
+    }
     return;
   }
   if (CONFIG.programmeEnConstruction) {
