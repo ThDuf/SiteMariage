@@ -588,3 +588,8 @@ a:hover { color: var(--rouge); }
   color: var(--rouge);
 }
 .journee h3 { margin: 0 0 0.3rem; font-size: 1.4rem; color: var(--brun); }
+
+/* Sur ordinateur, le formulaire RSVP est deux fois plus large (1280 px au lieu de 640 px). */
+@media (min-width: 900px) {
+  .section.section-alternee > .formulaire { max-width: 1280px; }
+}
