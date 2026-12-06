@@ -605,8 +605,9 @@ a:hover { color: var(--rouge); }
 @media (min-width: 900px) {
   .venir-carte { grid-column: 1; grid-row: 1; }
   .venir-infos { grid-column: 2; grid-row: 1; }
-  .venir-deplacer { grid-column: 1; grid-row: 2; }
-  .venir-gmaps { grid-column: 2; grid-row: 2; align-self: stretch; display: flex; }
+  .separateur-venir { grid-column: 1 / -1; grid-row: 2; }
+  .venir-deplacer { grid-column: 1; grid-row: 3; }
+  .venir-gmaps { grid-column: 2; grid-row: 3; align-self: stretch; display: flex; }
   .venir-gmaps iframe { height: auto; min-height: 240px; flex: 1; }
 }
 
@@ -616,3 +617,6 @@ a:hover { color: var(--rouge); }
 /* RSVP : libellé « Nom prénom » à gauche, case « Présent(e) » à droite, sur la même ligne */
 .ligne-nom { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
 .ligne-nom .case-presence { font-weight: 400; }
+
+/* Séparateur entre la carte de l'île et « Se déplacer sur l'île » */
+.separateur-venir { width: 100%; margin: 0.4rem 0; border: 0; border-top: 1px solid rgba(74, 44, 30, 0.18); }
