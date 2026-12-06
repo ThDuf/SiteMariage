@@ -15,7 +15,7 @@ const CONFIG = {
   // Google Sheet (optionnel) : voir README, section « Enregistrer chaque RSVP dans une Google Sheet ».
   // Envoi des réponses RSVP vers la Google Sheet « Réponses RSVP — Mariage Adèle & Thibault »
   // (programme gsheet-rsvp.gs). Si gsheetEndpoint est renseigné, il remplace FormSubmit.
-  gsheetEndpoint: "",
+  gsheetEndpoint: "https://script.google.com/macros/s/AKfycbwBfCNaXx-33xaKr601c7v-BaCBkmrNAB_F9a7E2Z4H08fxcBkvxKfuaP9enuoRIriXHw/exec",
   gsheetSecret: "rsvp-653e2614ac78149602911bb8",
   // Numéros de la section Contact, affichés seulement après un clic sur « Afficher nos numéros ».
   // Découpés en morceaux pour ne pas être repérés par les robots qui collectent les numéros.
