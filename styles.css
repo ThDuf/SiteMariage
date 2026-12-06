@@ -620,3 +620,11 @@ a:hover { color: var(--rouge); }
 
 /* Séparateur entre la carte de l'île et « Se déplacer sur l'île » */
 .separateur-venir { width: 100%; margin: 0.4rem 0; border: 0; border-top: 1px solid rgba(74, 44, 30, 0.18); }
+
+/* RSVP : email, adresse et nombre de personnes côte à côte sur ordinateur (formulaire moins long) */
+.rangee-infos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+@media (min-width: 900px) {
+  .rangee-infos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.8fr); align-items: start; }
+  /* même hauteur de libellé pour les trois champs : les cases restent alignées */
+  .rangee-infos label { min-height: 3.2em; display: flex; align-items: flex-end; }
+}

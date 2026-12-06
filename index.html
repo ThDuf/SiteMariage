@@ -102,23 +102,25 @@
       <h2>Répondez-nous (RSVP)</h2>
       <p class="introduction">Merci de confirmer votre présence avant le <strong id="date-limite"></strong>. Le formulaire envoie directement votre réponse par e-mail — si cela échoue, il ouvre votre client e-mail avec la réponse pré-remplie.</p>
       <form id="formulaire-rsvp" class="formulaire" novalidate>
-        <div class="champ">
-          <label for="email">E-mail du groupe *</label>
-          <input type="email" id="email" name="email" required autocomplete="email">
-        </div>
-        <div class="champ">
-          <label for="adresse">Adresse postale</label>
-          <textarea id="adresse" name="adresse" rows="2" autocomplete="street-address"></textarea>
+        <div class="rangee-infos">
+          <div class="champ">
+            <label for="email">Votre email *</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+          <div class="champ">
+            <label for="adresse">Adresse postale pour le faire part</label>
+            <textarea id="adresse" name="adresse" rows="2" autocomplete="street-address"></textarea>
+          </div>
+          <div class="champ champ-nombre">
+            <label for="nombre">Nombre de personnes dans le groupe *</label>
+            <input type="number" id="nombre" name="nombre" min="1" max="10" value="1" required>
+          </div>
         </div>
         <fieldset class="champ">
           <legend>Serez-vous des nôtres ? *</legend>
           <label class="radio"><input type="radio" name="presence" value="oui" required> Oui, avec joie</label>
           <label class="radio"><input type="radio" name="presence" value="non"> Non, hélas</label>
         </fieldset>
-        <div class="champ">
-          <label for="nombre">Nombre de personnes dans le groupe *</label>
-          <input type="number" id="nombre" name="nombre" min="1" max="10" value="1" required>
-        </div>
         <div class="personnes-rsvp" id="personnes-rsvp"></div>
         <div class="champ">
           <label for="message">Un mot pour les mariés</label>
