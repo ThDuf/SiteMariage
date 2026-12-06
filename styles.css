@@ -589,9 +589,11 @@ a:hover { color: var(--rouge); }
 }
 .journee h3 { margin: 0 0 0.3rem; font-size: 1.4rem; color: var(--brun); }
 
-/* Sur ordinateur, le formulaire RSVP est deux fois plus large (1280 px au lieu de 640 px). */
+/* Sur ordinateur, le formulaire RSVP est plus large (853 px, soit 1280 px réduit de 1,5)
+   et les personnes du groupe sont présentées deux par ligne. */
 @media (min-width: 900px) {
-  .section.section-alternee > .formulaire { max-width: 1280px; }
+  .section.section-alternee > .formulaire { max-width: 853px; }
+  .personnes-rsvp { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
 
 /* Section « Venir sur l'île » : la carte et, dessous, le bloc « Se déplacer sur l'île » */
