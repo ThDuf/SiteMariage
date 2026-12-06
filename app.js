@@ -438,69 +438,65 @@ function envoyerRsvp(evenement) {
   const sujet = "RSVP mariage " + de(CONFIG.prenom1 + " & " + CONFIG.prenom2) + " – " + nomsComplets[0] +
     (personnes.length > 1 ? " (+" + (personnes.length - 1) + ")" : "");
 
-  if (!CONFIG.rsvpDirect || !CONFIG.rsvpDirect.actif) {
-    ouvrirClientMail(sujet, lignes);
-    return;
-  }
-
-  const donnees = new FormData();
-  Object.keys(champs).forEach(function (cle) {
-    donnees.append(cle, champs[cle]);
-  });
-  donnees.append("_subject", sujet);
-  donnees.append("_template", "table");
-  donnees.append("_captcha", "false"); // le captcha n'est pas disponible en envoi AJAX
-  donnees.append("_honey", "");
-  donnees.append("_replyto", champs.email);
-  if (CONFIG.rsvpDirect.copie) {
-    donnees.append("_cc", CONFIG.rsvpDirect.copie);
-  }
   dernierSujet = sujet;
   dernieresLignes = lignes;
 
-  // Enregistrement dans la Google Sheet (indépendant de l'e-mail), si configuré.
-  if (CONFIG.gsheetEndpoint) {
-    const params = new URLSearchParams({ token: CONFIG.gsheetSecret || "" });
-    Object.keys(champs).forEach(function (cle) {
-      params.append(cle, champs[cle]);
+  function succes() {
+    statut.textContent = presence === "non"
+      ? "Merci pour votre réponse, vous nous manquerez !"
+      : "Merci ! Votre réponse a bien été envoyée. À très vite le " + formatJourFrancais(CONFIG.date) + " !";
+    formulaire.reset();
+  }
+  function echec(raison) {
+    statut.textContent = raison
+      ? "Échec de l'envoi direct : " + raison + ". Votre réponse n'a pas été envoyée, utilisez le lien ci-dessous."
+      : "Envoi direct indisponible (problème réseau ou blocage du navigateur). Votre réponse n'a pas été envoyée, utilisez le lien ci-dessous.";
+    afficherSecoursMailto();
+  }
+  // Lit la réponse JSON du service d'envoi : { ok, status, data }.
+  function lireReponse(reponse) {
+    return reponse.text().then(function (texte) {
+      let data = null;
+      try { data = JSON.parse(texte); } catch (erreur) { data = null; }
+      return { ok: reponse.ok, status: reponse.status, data: data || {} };
     });
-    fetch(CONFIG.gsheetEndpoint, { method: "POST", mode: "no-cors", body: params }).catch(function () {});
+  }
+  function traiter(resultat) {
+    const data = resultat.data;
+    if (resultat.ok && (data.success === true || data.success === "true")) succes();
+    else echec(data.message || data.error || ("HTTP " + resultat.status));
+  }
+
+  let envoi;
+  if (CONFIG.gsheetEndpoint) {
+    // Google Sheet (programme gsheet-rsvp.gs) : enregistre la réponse et envoie l'e-mail récapitulatif.
+    const params = new URLSearchParams({ token: CONFIG.gsheetSecret || "", sujet: sujet, texte: lignes.join("\n") });
+    Object.keys(champs).forEach(function (cle) { params.append(cle, champs[cle]); });
+    params.append("personnes_json", JSON.stringify(personnes));
+    envoi = function () { return fetch(CONFIG.gsheetEndpoint, { method: "POST", body: params }); };
+  } else if (CONFIG.rsvpDirect && CONFIG.rsvpDirect.actif) {
+    const donnees = new FormData();
+    Object.keys(champs).forEach(function (cle) { donnees.append(cle, champs[cle]); });
+    donnees.append("_subject", sujet);
+    donnees.append("_template", "table");
+    donnees.append("_captcha", "false"); // le captcha n'est pas disponible en envoi AJAX
+    donnees.append("_honey", "");
+    donnees.append("_replyto", champs.email);
+    if (CONFIG.rsvpDirect.copie) donnees.append("_cc", CONFIG.rsvpDirect.copie);
+    envoi = function () {
+      return fetch(CONFIG.rsvpDirect.endpoint, { method: "POST", body: donnees, headers: { "Accept": "application/json" } });
+    };
+  } else {
+    ouvrirClientMail(sujet, lignes);
+    return;
   }
 
   bouton.disabled = true;
   statut.textContent = "Envoi de votre réponse en cours…";
   document.getElementById("lien-mailto-secours").hidden = true;
 
-  fetch(CONFIG.rsvpDirect.endpoint, {
-    method: "POST",
-    body: donnees,
-    headers: { "Accept": "application/json" }
-  }).then(function (reponse) {
-    return reponse.text().then(function (texte) {
-      let data = null;
-      try {
-        data = JSON.parse(texte);
-      } catch (erreur) {
-        data = null;
-      }
-      return { ok: reponse.ok, status: reponse.status, data: data };
-    });
-  }).then(function (resultat) {
-    const data = resultat.data || {};
-    const succes = resultat.ok && (data.success === true || data.success === "true");
-    if (succes) {
-      statut.textContent = presence === "non"
-        ? "Merci pour votre réponse, vous nous manquerez !"
-        : "Merci ! Votre réponse a bien été envoyée. À très vite le " + formatJourFrancais(CONFIG.date) + " !";
-      formulaire.reset();
-    } else {
-      const raison = data.message || data.error || ("HTTP " + resultat.status);
-      statut.textContent = "Échec de l'envoi direct : " + raison + ". Votre réponse n'a pas été envoyée, utilisez le lien ci-dessous.";
-      afficherSecoursMailto();
-    }
-  }).catch(function () {
-    statut.textContent = "Envoi direct indisponible (problème réseau ou blocage du navigateur). Votre réponse n'a pas été envoyée, utilisez le lien ci-dessous.";
-    afficherSecoursMailto();
+  envoi().then(lireReponse).then(traiter).catch(function () {
+    echec("");
   }).finally(function () {
     bouton.disabled = false;
   });
