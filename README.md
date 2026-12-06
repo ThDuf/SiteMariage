@@ -40,8 +40,7 @@ Pour un autre service (Formspree, Google Forms…), changez `rsvpDirect.endpoint
 ## Enregistrer chaque RSVP dans une Google Sheet (remplace FormSubmit)
 
 Si `gsheetEndpoint` est renseigné dans `config.js`, le formulaire envoie les réponses à une application web Google Apps Script (`gsheet-rsvp.gs`) au lieu de FormSubmit. Le script :
-- ajoute une ligne par groupe dans l'onglet « Réponses » (avec un numéro de réponse),
-- ajoute une ligne par personne dans l'onglet « Invités »,
+- ajoute une ligne par personne dans l'onglet « Réponses » (les personnes d'un même envoi partagent le même numéro de réponse, l'e-mail, l'adresse et le message),
 - envoie l'e-mail de notification aux adresses de `DESTINATAIRES` (via le compte Google qui déploie).
 
 1. Ouvrez la feuille, puis `Extensions > Apps Script` ; collez le contenu de `gsheet-rsvp.gs` (le `TOKEN` est déjà identique à `gsheetSecret`), sauvegardez.
