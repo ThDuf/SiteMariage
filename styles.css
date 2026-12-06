@@ -533,3 +533,21 @@ a:hover { color: var(--rouge); }
 
 /* Mot cliquable invisible (titre « À vélo ») : rien ne le distingue du texte autour. */
 .mot-cache { cursor: text; -webkit-tap-highlight-color: transparent; }
+
+/* RSVP de groupe : une section par personne */
+.personnes-rsvp { display: grid; gap: 0.9rem; }
+.personne {
+  margin: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--ligne);
+  border-radius: 12px;
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+}
+.personne legend { padding: 0 0.4rem; font-weight: 600; color: var(--rouge); }
+.personne-identite { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+@media (min-width: 600px) {
+  .personne-identite { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.personne .champ input[type="text"] { width: 100%; }

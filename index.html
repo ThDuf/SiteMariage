@@ -105,16 +105,8 @@
       <p class="introduction">Merci de confirmer votre présence avant le <strong id="date-limite"></strong>. Le formulaire envoie directement votre réponse par e-mail — si cela échoue, il ouvre votre client e-mail avec la réponse pré-remplie.</p>
       <form id="formulaire-rsvp" class="formulaire" novalidate>
         <div class="champ">
-          <label for="nom">Votre nom complet *</label>
-          <input type="text" id="nom" name="nom" required autocomplete="name">
-        </div>
-        <div class="champ">
-          <label for="email">Votre e-mail *</label>
+          <label for="email">E-mail du groupe *</label>
           <input type="email" id="email" name="email" required autocomplete="email">
-        </div>
-        <div class="champ">
-          <label for="nombre">Nombre de personnes (vous compris) *</label>
-          <input type="number" id="nombre" name="nombre" min="1" max="10" value="1" required>
         </div>
         <fieldset class="champ">
           <legend>Serez-vous des nôtres ? *</legend>
@@ -122,9 +114,10 @@
           <label class="radio"><input type="radio" name="presence" value="non"> Non, hélas</label>
         </fieldset>
         <div class="champ">
-          <label for="restrictions">Allergies ou régimes alimentaires</label>
-          <textarea id="restrictions" name="restrictions" rows="2" placeholder="Précisez ici toute allergie ou préférence (végétarien, sans gluten, etc.)"></textarea>
+          <label for="nombre">Nombre de personnes dans le groupe *</label>
+          <input type="number" id="nombre" name="nombre" min="1" max="10" value="1" required>
         </div>
+        <div class="personnes-rsvp" id="personnes-rsvp"></div>
         <div class="champ">
           <label for="message">Un mot pour les mariés</label>
           <textarea id="message" name="message" rows="3" placeholder="Félicitations, conseils, anecdote…"></textarea>
