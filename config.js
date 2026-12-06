@@ -55,7 +55,7 @@ const CONFIG = {
     { nom: "La maison familiale", adresse: "Île-d'Aix — Place d'Austerlitz", info: "Chambres disponibles pour une seulement nuit (sdb communes).", lien: "https://iledaix.fr/la-maison-familiale" },
     { nom: "Hôtel Napoléon", adresse: "Rue Gourgaud, Île-d'Aix, 17123", info: "18 chambres au cœur du village", lien: "https://hotel-ile-aix.com/" },
     { nom: "Logements Chaudet", adresse: "Île-d'Aix", info: "Logements meublés réservés pour les invités du mariage.", lien: "https://www.locations-saisonnieres-iledaix.com/" },
-    { nom: "Pierre & Vacances — Le Fort de la Rade", adresse: "Île-d'Aix, proche du port", info: "Appartements et maisons dans l'enceinte fortifiée.", lien: "https://www.pierreetvacances.com/fr-fr/fp_IXF_location-residence-le-fort-de-la-rade" },
+    { nom: "Pierre & Vacances — Le Fort de la Rade", adresse: "Île-d'Aix, proche du port", info: "Appartements dans l'enceinte fortifiée. Il y a aussi le camping pour les braves...", lien: "https://www.pierreetvacances.com/fr-fr/fp_IXF_location-residence-le-fort-de-la-rade" },
     { nom: "Location de logements", adresse: "Île-d'Aix", info:"Vous pouvez aussi trouver d'autres logements sur Airbnb ou d'autres sites de location", lien: "https://www.airbnb.fr" } 
   ],
   // Bloc « Se déplacer » : une sous-partie par mode de déplacement (titre en rouge).
