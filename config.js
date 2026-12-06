@@ -26,6 +26,23 @@ const CONFIG = {
   // true : le programme ci-dessous est conservé mais pas affiché ; un message « en construction » le remplace.
   // Passez à false pour afficher le programme.
   programmeEnConstruction: true,
+  // Section Organisation : un bloc par jour du week-end. Ces blocs remplacent l'encadré
+  // « Programme en construction » ; le programme détaillé ci-dessous reste gardé en mémoire.
+  weekEnd: {
+    intro: "Nous avons hâte de partager ce week-end avec vous\u00a0! Les horaires précis vous seront donnés sur le faire-part.",
+    journees: [
+      {
+        titre: "La cérémonie",
+        date: "Samedi 12 juin 2027",
+        texte: "Le grand jour\u00a0! Nous serons tellement heureux de nous dire oui entourés de vous, puis de lever nos verres, de dîner et de danser ensemble jusqu'au bout de la nuit."
+      },
+      {
+        titre: "Le brunch",
+        date: "Dimanche 13 juin 2027",
+        texte: "Le lendemain, on se retrouve pour un brunch tout en douceur, le temps de prolonger la fête, de partager nos souvenirs de la veille et de profiter encore un peu les uns des autres."
+      }
+    ]
+  },
   // Lieux à préciser : remplacez "lieu" et "detail" par les informations définitives.
   programme: [
     { heure: "15 h 30", titre: "Accueil des invités", lieu: "Île-d'Aix — lieu précisé prochainement", detail: "Merci d'arriver 30 minutes avant le début de la cérémonie. Pensez à l'horaire du bateau depuis Fouras." },

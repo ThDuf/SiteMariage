@@ -551,3 +551,15 @@ a:hover { color: var(--rouge); }
   .personne-identite { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .personne .champ input[type="text"] { width: 100%; }
+
+/* Section Organisation : un bloc par jour du week-end */
+.journees { margin-bottom: 1.4rem; }
+.journee-date {
+  margin: 0 0 0.2rem !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rouge);
+}
+.journee h3 { font-size: 1.4rem; }
