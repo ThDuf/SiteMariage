@@ -75,7 +75,11 @@
           </a>
           <figcaption>Touchez ou cliquez sur la carte pour l'ouvrir en grand.</figcaption>
         </figure>
-        <hr class="separateur-venir">
+        <div class="separateur-venir" aria-hidden="true">
+          <span class="tilde">~</span>
+          <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3 V22"></path><path d="M20 5 L31 19 H20 Z" fill="#b5312a" stroke="#b5312a"></path><path d="M18 8 L10 19 H18 Z"></path><path d="M5 22 H35 L31 28 H9 Z"></path></svg>
+          <span class="tilde">~</span>
+        </div>
         <article class="carte se-deplacer-ile venir-deplacer">
           <h3>Se déplacer sur l'île</h3>
           <div id="se-deplacer"></div>
@@ -108,7 +112,7 @@
             <input type="email" id="email" name="email" required autocomplete="email">
           </div>
           <div class="champ">
-            <label for="adresse">Adresse postale pour le faire part</label>
+            <label for="adresse">Adresse postale pour le faire-part</label>
             <textarea id="adresse" name="adresse" rows="2" autocomplete="street-address"></textarea>
           </div>
           <div class="champ champ-nombre">

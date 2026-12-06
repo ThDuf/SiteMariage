@@ -619,7 +619,16 @@ a:hover { color: var(--rouge); }
 .ligne-nom .case-presence { font-weight: 400; }
 
 /* Séparateur entre la carte de l'île et « Se déplacer sur l'île » */
-.separateur-venir { width: 100%; margin: 0.4rem 0; border: 0; border-top: 1px solid rgba(74, 44, 30, 0.18); }
+.separateur-venir {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.2rem 0;
+  color: var(--brun);
+}
+.separateur-venir .tilde { font-family: Lora, "Playfair Display", Georgia, serif; font-size: 1.8rem; line-height: 1; color: var(--doux); }
+.separateur-venir svg { width: 2.2rem; height: 1.8rem; display: block; }
 
 /* RSVP : email, adresse et nombre de personnes côte à côte sur ordinateur (formulaire moins long) */
 .rangee-infos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
