@@ -148,6 +148,19 @@ function preparerTelephones() {
 function remplirProgramme() {
   const liste = document.getElementById("liste-programme");
   if (!liste) return;
+  // Blocs du week-end (cérémonie, brunch…) : ils remplacent le programme et l'encadré « en construction ».
+  if (CONFIG.weekEnd && CONFIG.weekEnd.journees && CONFIG.weekEnd.journees.length) {
+    liste.hidden = true;
+    document.getElementById("intro-programme").textContent = CONFIG.weekEnd.intro;
+    const conteneur = document.getElementById("journees");
+    CONFIG.weekEnd.journees.forEach(function (jour) {
+      const carte = creer("article", "carte journee");
+      carte.append(creer("p", "journee-date", jour.date), creer("h3", null, jour.titre), creer("p", null, jour.texte));
+      conteneur.appendChild(carte);
+    });
+    conteneur.hidden = false;
+    return;
+  }
   if (CONFIG.programmeEnConstruction) {
     liste.hidden = true;
     document.getElementById("intro-programme").hidden = true;
