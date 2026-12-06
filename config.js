@@ -34,7 +34,7 @@ const CONFIG = {
       {
         titre: "La cérémonie",
         date: "Samedi 12 juin 2027",
-        texte: "La cérémonie aura lieu dans l'après midi puis la soirée se poursuivra jusqu'au bout de la nuit)."
+        texte: "La cérémonie aura lieu dans l'après-midi puis la soirée se poursuivra jusqu'au bout de la nuit."
       },
       {
         titre: "Le brunch",
