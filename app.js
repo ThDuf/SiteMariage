@@ -243,21 +243,87 @@ function ouvrirClientMail(sujet, lignes) {
     "&body=" + encodeURIComponent(lignes.join("\n"));
 }
 
-// Si l'invité répond « Non », le nombre de personnes n'a pas de sens : on désactive le champ.
-function gererPresence() {
+// Une section « Personne N » (prénom, nom, restrictions alimentaires) par personne du groupe.
+// Les valeurs déjà saisies sont conservées quand on change le nombre de personnes.
+const NOMBRE_MAX_PERSONNES = 10;
+
+function creerChamp(id, libelle, element) {
+  const champ = creer("div", "champ");
+  const label = creer("label", null, libelle);
+  label.htmlFor = id;
+  element.id = id;
+  champ.append(label, element);
+  return champ;
+}
+
+function afficherPersonnes() {
+  const formulaire = document.getElementById("formulaire-rsvp");
+  const conteneur = document.getElementById("personnes-rsvp");
+  if (!formulaire || !conteneur) return;
+  const nombre = Math.min(NOMBRE_MAX_PERSONNES, Math.max(1, parseInt(formulaire.nombre.value, 10) || 1));
+  const absent = (formulaire.querySelector('input[name="presence"]:checked') || {}).value === "non";
+
+  const anciennes = {};
+  conteneur.querySelectorAll("input, textarea").forEach(function (champ) { anciennes[champ.id] = champ.value; });
+  conteneur.textContent = "";
+
+  for (let n = 1; n <= nombre; n++) {
+    const bloc = creer("fieldset", "personne");
+    bloc.appendChild(creer("legend", null, "Personne " + n));
+
+    const prenom = creer("input");
+    prenom.type = "text"; prenom.name = "prenom-" + n; prenom.required = true;
+    if (n === 1) prenom.autocomplete = "given-name";
+    const nom = creer("input");
+    nom.type = "text"; nom.name = "nom-" + n; nom.required = true;
+    if (n === 1) nom.autocomplete = "family-name";
+    const identite = creer("div", "personne-identite");
+    identite.append(creerChamp("prenom-" + n, "Prénom *", prenom), creerChamp("nom-" + n, "Nom *", nom));
+
+    const restrictions = creer("textarea");
+    restrictions.name = "restrictions-" + n;
+    restrictions.rows = 2;
+    restrictions.placeholder = "Allergies, régime (végétarien, sans gluten, etc.)";
+    const champRestrictions = creerChamp("restrictions-" + n, "Restrictions alimentaires", restrictions);
+    champRestrictions.hidden = absent;
+
+    bloc.append(identite, champRestrictions);
+    conteneur.appendChild(bloc);
+    [prenom, nom, restrictions].forEach(function (champ) {
+      if (anciennes[champ.id] !== undefined) champ.value = anciennes[champ.id];
+    });
+  }
+}
+
+function gererPersonnes() {
   const formulaire = document.getElementById("formulaire-rsvp");
   if (!formulaire) return;
-  const nombre = formulaire.nombre;
+  afficherPersonnes();
+  formulaire.nombre.addEventListener("input", afficherPersonnes);
+  // Si le groupe ne vient pas, les restrictions alimentaires n'ont pas de sens : on les masque.
   formulaire.querySelectorAll('input[name="presence"]').forEach(function (radio) {
-    radio.addEventListener("change", function () {
-      const absent = formulaire.querySelector('input[name="presence"]:checked').value === "non";
-      nombre.disabled = absent;
-      if (!absent && !nombre.value) nombre.value = 1;
-    });
+    radio.addEventListener("change", afficherPersonnes);
   });
   formulaire.addEventListener("reset", function () {
-    nombre.disabled = false;
+    setTimeout(function () {
+      document.getElementById("personnes-rsvp").textContent = "";
+      afficherPersonnes();
+    }, 0);
   });
+}
+
+// Liste des personnes saisies : [{ prenom, nom, restrictions }]
+function lirePersonnes(formulaire, absent) {
+  const nombre = formulaire.querySelectorAll("#personnes-rsvp .personne").length;
+  const personnes = [];
+  for (let n = 1; n <= nombre; n++) {
+    personnes.push({
+      prenom: formulaire["prenom-" + n].value.trim(),
+      nom: formulaire["nom-" + n].value.trim(),
+      restrictions: absent ? "" : formulaire["restrictions-" + n].value.trim()
+    });
+  }
+  return personnes;
 }
 
 let dernierSujet = "";
@@ -288,24 +354,34 @@ function envoyerRsvp(evenement) {
   }
 
   const presence = formulaire.querySelector('input[name="presence"]:checked').value;
-  const nombrePersonnes = presence === "non" ? "0" : formulaire.nombre.value;
+  const personnes = lirePersonnes(formulaire, presence === "non");
+  const nomsComplets = personnes.map(function (p) { return p.prenom + " " + p.nom; });
+  const restrictions = personnes
+    .filter(function (p) { return p.restrictions; })
+    .map(function (p) { return p.prenom + " " + p.nom + " : " + p.restrictions; });
   const champs = {
-    nom: formulaire.nom.value.trim(),
+    nom: nomsComplets.join(", "),
     email: formulaire.email.value.trim(),
-    nombre_personnes: nombrePersonnes,
+    nombre_personnes: presence === "non" ? "0" : String(personnes.length),
     presence: presence,
-    allergies_regimes: formulaire.restrictions.value.trim() || "—",
+    allergies_regimes: restrictions.join(" ; ") || "—",
     message: formulaire.message.value.trim() || "—"
   };
+  // Une ligne par personne dans l'e-mail (FormSubmit affiche chaque champ dans son tableau).
+  personnes.forEach(function (p, index) {
+    champs["personne_" + (index + 1)] = p.prenom + " " + p.nom +
+      (presence === "non" ? "" : " — restrictions : " + (p.restrictions || "aucune"));
+  });
   const lignes = [
-    "Nom : " + champs.nom,
-    "E-mail : " + champs.email,
-    "Nombre de personnes : " + champs.nombre_personnes,
+    "E-mail du groupe : " + champs.email,
     "Présence : " + champs.presence,
-    "Allergies / régimes : " + champs.allergies_regimes,
-    "Message : " + champs.message
-  ];
-  const sujet = "RSVP mariage " + de(CONFIG.prenom1 + " & " + CONFIG.prenom2) + " – " + champs.nom;
+    "Nombre de personnes : " + personnes.length
+  ].concat(personnes.map(function (p, index) {
+    return "Personne " + (index + 1) + " : " + p.prenom + " " + p.nom +
+      (presence === "non" ? "" : " — restrictions alimentaires : " + (p.restrictions || "aucune"));
+  }), ["Message : " + champs.message]);
+  const sujet = "RSVP mariage " + de(CONFIG.prenom1 + " & " + CONFIG.prenom2) + " – " + nomsComplets[0] +
+    (personnes.length > 1 ? " (+" + (personnes.length - 1) + ")" : "");
 
   if (!CONFIG.rsvpDirect || !CONFIG.rsvpDirect.actif) {
     ouvrirClientMail(sujet, lignes);
@@ -426,7 +502,7 @@ chargerCarte();
 genererQrCode();
 lancerCompteARebours();
 activerMenuMobile();
-gererPresence();
+gererPersonnes();
 siPresent("formulaire-rsvp", function (formulaire) {
   formulaire.addEventListener("submit", envoyerRsvp);
 });
