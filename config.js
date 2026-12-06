@@ -93,6 +93,7 @@ const CONFIG = {
       ]
     }
   },
-  lienCarte: "https://www.google.com/maps?q=%C3%8Ele-d%27Aix%2C+17123+Charente-Maritime&z=14&output=embed",
+  // Petit Google Maps : vue satellite sans libellés (t=k), centrée sur le milieu de l'île (ll), zoom 13.
+  lienCarte: "https://www.google.com/maps?ll=46.0174,-1.1665&z=13&t=k&output=embed",
   organisateurs: "Pour toute question, écrivez-nous ou appelez-nous, nous vous répondrons avec plaisir."
 };
