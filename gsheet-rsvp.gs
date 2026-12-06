@@ -7,9 +7,9 @@
  * (Exécuter en tant que : moi ; Qui a accès : tout le monde).
  * L'URL du déploiement va dans config.js (gsheetEndpoint).
  *
- * Onglets remplis automatiquement (créés s'ils n'existent pas) :
- *  - « Réponses » : une ligne par groupe ;
- *  - « Invités »  : une ligne par personne (présent(e) ou non, restrictions alimentaires).
+ * Onglet « Réponses » (créé s'il n'existe pas) : une ligne par personne.
+ * Les personnes d'un même envoi partagent le même « N° réponse », l'e-mail,
+ * l'adresse postale et le message.
  */
 
 // Doit être identique à gsheetSecret dans config.js.
@@ -18,8 +18,7 @@ const TOKEN = "rsvp-653e2614ac78149602911bb8";
 // Adresses qui reçoivent l'e-mail récapitulatif de chaque réponse.
 const DESTINATAIRES = "dufresne.thibault@gmail.com,adele.et.thibault@gmail.com";
 
-const ENTETES_REPONSES = ["N°", "Date", "E-mail", "Adresse postale", "Réponse du groupe", "Présents", "Personnes", "Noms", "Restrictions alimentaires", "Message"];
-const ENTETES_INVITES = ["N° réponse", "Date", "Nom prénom", "Présent(e)", "Restrictions alimentaires", "E-mail du groupe"];
+const ENTETES = ["N° réponse", "Date", "Nom prénom", "Présent(e)", "Restrictions alimentaires", "E-mail", "Adresse postale", "Message"];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -30,25 +29,23 @@ function doPost(e) {
   verrou.waitLock(15000);
   try {
     const classeur = SpreadsheetApp.getActiveSpreadsheet();
-    const reponses = onglet_(classeur, "Réponses", ENTETES_REPONSES);
-    const invites = onglet_(classeur, "Invités", ENTETES_INVITES);
+    const feuille = onglet_(classeur, "Réponses", ENTETES);
     const date = new Date();
-    const numero = reponses.getLastRow(); // la ligne 1 est l'en-tête : première réponse = n° 1
+    const numero = numeroSuivant_(feuille);
 
     let personnes = [];
     try { personnes = JSON.parse(p.personnes_json || "[]"); } catch (erreur) { personnes = []; }
+    if (!personnes.length) {
+      personnes = [{ nom: p.nom || "", present: p.presence === "oui", restrictions: p.allergies_regimes || "" }];
+    }
 
-    reponses.appendRow([
-      numero, date, texte_(p.email), texte_(p.adresse_postale), texte_(p.presence),
-      Number(p.nombre_personnes) || 0, personnes.length, texte_(p.nom),
-      texte_(p.allergies_regimes), texte_(p.message)
-    ]);
-    personnes.forEach(function (personne) {
-      invites.appendRow([
+    const lignes = personnes.map(function (personne) {
+      return [
         numero, date, texte_(personne.nom), personne.present ? "Oui" : "Non",
-        texte_(personne.restrictions || ""), texte_(p.email)
-      ]);
+        texte_(personne.restrictions || ""), texte_(p.email), texte_(p.adresse_postale), texte_(p.message)
+      ];
     });
+    feuille.getRange(feuille.getLastRow() + 1, 1, lignes.length, ENTETES.length).setValues(lignes);
 
     const options = {
       to: DESTINATAIRES,
@@ -73,12 +70,22 @@ function onglet_(classeur, nom, entetes) {
       ? classeur.getSheets()[0].setName(nom)
       : classeur.insertSheet(nom);
   }
-  if (feuille.getLastRow() === 0) {
-    feuille.appendRow(entetes);
-    feuille.getRange(1, 1, 1, entetes.length).setFontWeight("bold");
-    feuille.setFrozenRows(1);
-  }
+  // Écrit (ou remet à jour) la ligne d'en-tête.
+  feuille.getRange(1, 1, 1, entetes.length).setValues([entetes]).setFontWeight("bold");
+  const colonnes = feuille.getLastColumn();
+  if (colonnes > entetes.length) feuille.getRange(1, entetes.length + 1, 1, colonnes - entetes.length).clearContent();
+  feuille.setFrozenRows(1);
   return feuille;
+}
+
+// Numéro de réponse = plus grand numéro déjà présent en colonne A + 1.
+function numeroSuivant_(feuille) {
+  const derniere = feuille.getLastRow();
+  if (derniere < 2) return 1;
+  const valeurs = feuille.getRange(2, 1, derniere - 1, 1).getValues();
+  let max = 0;
+  valeurs.forEach(function (ligne) { const n = Number(ligne[0]); if (n > max) max = n; });
+  return max + 1;
 }
 
 // Empêche qu'un texte commençant par =, +, - ou @ soit interprété comme une formule.
