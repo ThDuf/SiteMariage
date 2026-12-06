@@ -628,4 +628,4 @@ a:hover { color: var(--rouge); }
   color: var(--brun);
 }
 .separateur-venir .tilde { font-family: Lora, "Playfair Display", Georgia, serif; font-size: 1.8rem; line-height: 1; color: var(--doux); }
-.separateur-venir svg { width: 2.2rem; height: 1.8rem; display: block; }
+.separateur-venir svg { width: 1.6rem; height: 1.6rem; display: block; color: var(--brun); }

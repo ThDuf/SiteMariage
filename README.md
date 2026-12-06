@@ -37,17 +37,18 @@ Par défaut, l'envoi est **direct depuis le site** via le service FormSubmit (`r
 
 Pour un autre service (Formspree, Google Forms…), changez `rsvpDirect.endpoint`, ou mettez `rsvpDirect.actif` à `false` pour revenir au mailto seul.
 
-## Enregistrer chaque RSVP dans une Google Sheet (avec compteur)
+## Enregistrer chaque RSVP dans une Google Sheet (remplace FormSubmit)
 
-À chaque envoi du formulaire, le site poste aussi les données vers une petite application web Google Apps Script qui ajoute une ligne dans votre feuille, avec un **compteur auto-incrémenté** (colonne « Numéro » = numéro de ligne).
+Si `gsheetEndpoint` est renseigné dans `config.js`, le formulaire envoie les réponses à une application web Google Apps Script (`gsheet-rsvp.gs`) au lieu de FormSubmit. Le script :
+- ajoute une ligne par groupe dans l'onglet « Réponses » (avec un numéro de réponse),
+- ajoute une ligne par personne dans l'onglet « Invités »,
+- envoie l'e-mail de notification aux adresses de `DESTINATAIRES` (via le compte Google qui déploie).
 
-1. Créez une Google Sheet (ex. « Mariage RSVP »). Son ID est dans l'URL, entre `/d/` et `/edit`.
-2. Dans la feuille : `Extensions > Apps Script`, collez le contenu de `gsheet-rsvp.gs`, remplacez `SHEET_ID` et `TOKEN` (inventez un secret fort), sauvegardez.
-3. `Déployer > Nouveau déploiement > Application web` : exécution « en tant que moi », accès « Tout le monde ». Copiez l'URL du web app.
-4. Dans `config.js` : collez cette URL dans `gsheetEndpoint` et le même secret dans `gsheetSecret`.
-5. Chaque envoi ajoute dans l'onglet « RSVP » : Numéro, Date, Nom, E-mail, Nombre de personnes, Présence, Allergies / régimes, Message. Compteur global en cellule, ex. `=COUNTA(RSVP!A:A)-1`.
+1. Ouvrez la feuille, puis `Extensions > Apps Script` ; collez le contenu de `gsheet-rsvp.gs` (le `TOKEN` est déjà identique à `gsheetSecret`), sauvegardez.
+2. `Déployer > Nouveau déploiement > Application web` : exécuter « en tant que moi », accès « Tout le monde ». Autorisez l'accès demandé.
+3. Collez l'URL du web app (`https://script.google.com/macros/s/.../exec`) dans `gsheetEndpoint`.
 
-L'enregistrement dans la feuille est indépendant de l'e-mail : une ligne est écrite même si l'envoi direct par e-mail échoue. Le secret (`token`) empêche quiconque d'écrire dans votre feuille via l'URL publique.
+Laisser `gsheetEndpoint` vide repasse à FormSubmit. Le secret empêche les envois « à l'aveugle » vers l'URL, mais il est visible dans le code public du site : c'est un simple filtre anti-robots, pas une vraie protection.
 
 **Masquer votre adresse dans le code :** après avoir activé FormSubmit, l'e-mail de confirmation fournit un identifiant aléatoire (ex. `https://formsubmit.co/ajax/a1b2c3d4...`). Remplacez l'adresse dans `rsvpDirect.endpoint` par cet identifiant pour que votre e-mail n'apparaisse plus dans l'URL d'envoi.
 
