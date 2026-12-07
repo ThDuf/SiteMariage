@@ -145,7 +145,7 @@ a:hover { color: var(--rouge); }
 
 .valeur {
   display: block;
-  font-family: Lora, "Playfair Display", Georgia, serif;
+  font-family: Raleway, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 2.3rem;
   line-height: 1.1;
   color: var(--brun);
@@ -368,7 +368,7 @@ a:hover { color: var(--rouge); }
 }
 .pied p { margin: 0.2rem 0; }
 .pied .petit { color: var(--doux); font-size: 0.9rem; }
-#pied-noms { font-family: Lora, "Playfair Display", Georgia, serif; font-size: 1.2rem; }
+#pied-noms { font-family: Raleway, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1.2rem; }
 
 .trajet + .trajet { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--ligne); }
 .trajet h4 { margin: 0 0 0.2rem; font-size: 1rem; font-weight: 600; color: var(--rouge); }
