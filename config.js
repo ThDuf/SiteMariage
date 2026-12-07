@@ -3,6 +3,9 @@ const CONFIG = {
   prenom2: "Thibault",
   date: "2027-06-12T16:00:00+02:00",
   lieu: "Île-d'Aix, 17123 Charente-Maritime",
+  // Statistiques de visites (GoatCounter, sans cookie) : mettre ici le code choisi
+  // à l'inscription sur goatcounter.com (ex. "mariage-adele-thibault"). Vide = pas de suivi.
+  goatcounter: "",
   emailsRsvp: ["dufresne.thibault@gmail.com", "adele.et.thibault@gmail.com"],
   // Seule adresse affichée sur le site (section Contact et texte sous le formulaire RSVP).
   // Les réponses RSVP partent quand même vers toutes les adresses de emailsRsvp.
