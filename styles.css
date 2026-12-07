@@ -34,7 +34,7 @@ body {
 
 h1, h2, h3 {
   color: var(--brun);
-  font-family: Lora, "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: Raleway, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -467,7 +467,7 @@ a:hover { color: var(--rouge); }
 }
 .en-construction p { margin: 0; }
 .en-construction-titre {
-  font-family: Lora, "Playfair Display", Georgia, serif;
+  font-family: Raleway, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1.35rem;
   color: var(--brun);
   margin-bottom: 0.4rem !important;
