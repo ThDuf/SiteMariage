@@ -50,13 +50,13 @@ function doPost(e) {
       ]);
     });
 
-    const options = {
-      to: DESTINATAIRES,
-      subject: p.sujet || "RSVP mariage",
-      body: (p.texte || "") + "\n\n— Réponse n° " + numero + ", enregistrée dans la feuille « " + classeur.getName() + " »."
-    };
-    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email || "")) options.replyTo = p.email;
-    MailApp.sendEmail(options);
+    // Un e-mail séparé par destinataire (un seul e-mail adressé aux deux n'arrivait pas chez le second).
+    const corps = (p.texte || "") + "\n\n— Réponse n° " + numero + ", enregistrée dans la feuille « " + classeur.getName() + " ».";
+    DESTINATAIRES.split(",").forEach(function (adresse) {
+      const options = { to: adresse.trim(), subject: p.sujet || "RSVP mariage", body: corps };
+      if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email || "")) options.replyTo = p.email;
+      MailApp.sendEmail(options);
+    });
 
     return json_({ success: true, numero: numero });
   } catch (erreur) {
