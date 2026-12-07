@@ -2,15 +2,16 @@
   color-scheme: light;
   /* Palette inspirée de la photo des phares : blanc des tours, rouge des lanternes,
      sable de la plage, brun foncé pour la typographie. */
-  --sable-clair: #faf6f1;
-  --blanc: #ffffff;
-  --encre: #2a1e18;
+  --sable-clair: #f8f0e5;
+  --blanc: #fffaf3;
+  --sable: #f1e3cf;
+  --encre: #3a281e;
   --brun: #4a2c1e;
-  --doux: #7a665a;
+  --doux: #806a5b;
   --rouge: #b5312a;
   --rouge-fonce: #8f241f;
-  --ligne: #ece2d8;
-  --ombre: 0 16px 40px rgba(74, 44, 30, 0.10);
+  --ligne: #e9d9c4;
+  --ombre: 0 14px 36px rgba(139, 84, 46, 0.13);
 }
 
 * { box-sizing: border-box; }
@@ -46,7 +47,7 @@ a:hover { color: var(--rouge); }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 250, 243, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--ligne);
 }
@@ -196,7 +197,7 @@ a:hover { color: var(--rouge); }
   padding: 4.5rem 1.5rem;
 }
 
-.section-alternee { max-width: none; background: var(--blanc); }
+.section-alternee { max-width: none; background: var(--sable); }
 .section-alternee > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
 .section.section-alternee > h2 { margin-left: auto; margin-right: auto; }
 
@@ -204,6 +205,15 @@ a:hover { color: var(--rouge); }
   font-size: clamp(1.9rem, 4vw, 2.6rem);
   text-align: center;
   margin: 0 0 0.8rem;
+}
+/* Petite vague rouge sous chaque titre de section */
+.section h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 10px;
+  margin: 0.55rem auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 10'%3E%3Cpath d='M2 5 Q10 0 18 5 T34 5 T50 5 T62 5' fill='none' stroke='%23b5312a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 .introduction { text-align: center; color: var(--doux); max-width: 640px; margin: 0 auto 2.4rem; }
@@ -262,7 +272,7 @@ a:hover { color: var(--rouge); }
   box-shadow: var(--ombre);
 }
 
-.section:not(.section-alternee) .etape .contenu { background: #fff; }
+.section:not(.section-alternee) .etape .contenu { background: var(--blanc); }
 
 .etape h3 { margin: 0 0 0.2rem; font-size: 1.25rem; }
 .etape .lieu-etape { color: var(--rouge); font-size: 0.92rem; font-weight: 500; }
@@ -284,7 +294,7 @@ a:hover { color: var(--rouge); }
   box-shadow: var(--ombre);
 }
 
-.section:not(.section-alternee) .carte { background: #fff; }
+.section:not(.section-alternee) .carte { background: var(--blanc); }
 
 .carte h3 { margin: 0 0 0.5rem; font-size: 1.4rem; color: var(--brun); }
 .carte p { margin: 0 0 0.4rem; }
@@ -321,7 +331,7 @@ a:hover { color: var(--rouge); }
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--ligne);
   border-radius: 10px;
-  background: #fff;
+  background: var(--blanc);
   color: var(--encre);
 }
 
@@ -354,7 +364,7 @@ a:hover { color: var(--rouge); }
   text-align: center;
   padding: 2.5rem 1.5rem;
   border-top: 1px solid var(--ligne);
-  background: var(--blanc);
+  background: var(--sable);
 }
 
 .photo-couple { margin: 0 auto 1.6rem; max-width: 340px; }
@@ -399,7 +409,7 @@ a:hover { color: var(--rouge); }
 #qrcode img, #qrcode canvas {
   border: 1px solid var(--ligne);
   border-radius: 10px;
-  background: #fff;
+  background: var(--blanc);
   padding: 6px;
 }
 
@@ -461,7 +471,7 @@ a:hover { color: var(--rouge); }
   margin: 0 auto 2.5rem;
   padding: 1.6rem 1.8rem;
   text-align: center;
-  background: #fff;
+  background: var(--blanc);
   border: 1px dashed var(--rouge);
   border-radius: 16px;
   color: var(--doux);
@@ -526,7 +536,7 @@ a:hover { color: var(--rouge); }
 
 /* Sans voile sur la photo : le bouton secondaire de l'accueil garde un fond clair pour rester lisible. */
 .hero .bouton-secondaire { background: rgba(255, 253, 248, 0.88); }
-.hero .bouton-secondaire:hover { background: #ffffff; }
+.hero .bouton-secondaire:hover { background: var(--blanc); }
 
 /* Petit vélo cliquable à la fin de la phrase du QR code */
 .lien-velo { display: inline-flex; vertical-align: middle; margin-left: 0.3rem; color: var(--brun); }
