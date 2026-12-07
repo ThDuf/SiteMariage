@@ -563,3 +563,14 @@ siPresent("lien-mailto-secours", function (lien) {
     ouvrirClientMail(dernierSujet, dernieresLignes);
   });
 });
+
+// Statistiques de visites GoatCounter (pages vues, provenance, appareil ; aucun cookie).
+// Uniquement sur le vrai site, pas en ouvrant le fichier en local.
+(function () {
+  if (!CONFIG.goatcounter || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://gc.zgo.at/count.js";
+  script.setAttribute("data-goatcounter", "https://" + CONFIG.goatcounter + ".goatcounter.com/count");
+  document.head.appendChild(script);
+})();
