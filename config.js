@@ -56,7 +56,7 @@ const CONFIG = {
     { heure: "23:00", titre: "Soirée dansante", lieu: "Lieu précisé prochainement", detail: "Jusqu'au bout de la nuit, avec gâteau de minuit." }
   ],
   hebergement: [
-    { nom: "La maison familiale", adresse: "Place d'Austerlitz", info: "Chambres disponibles pour une seulement nuit (sdb communes).", lien: "https://iledaix.fr/la-maison-familiale" },
+    { nom: "La maison familiale", adresse: "Place d'Austerlitz", info: "Chambres disponibles pour une nuit seulement (sdb communes).", lien: "https://iledaix.fr/la-maison-familiale" },
     { nom: "Hôtel Napoléon", adresse: "Rue Gourgaud", info: "18 chambres au cœur du village", lien: "https://hotel-ile-aix.com/" },
     { nom: "Logements Chaudet", adresse: "Un peu partout sur l'ile", info: "Logements meublés réservés pour les invités du mariage.", lien: "https://www.locations-saisonnieres-iledaix.com/" },
     { nom: "Pierre & Vacances — Le Fort de la Rade", adresse: "Proche du port", info: "Appartements dans l'enceinte fortifiée. Il y a aussi le camping pour les braves...", lien: "https://www.pierreetvacances.com/fr-fr/fp_IXF_location-residence-le-fort-de-la-rade" },
