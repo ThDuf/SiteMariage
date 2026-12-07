@@ -25,7 +25,8 @@ section[id] { scroll-margin-top: 3.5rem; }
 
 body {
   margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: Raleway, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: lining-nums;
   color: var(--encre);
   background: var(--sable-clair);
   line-height: 1.6;
