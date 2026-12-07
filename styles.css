@@ -599,7 +599,7 @@ a:hover { color: var(--rouge); }
 
 /* Section « Venir sur l'île » sur ordinateur :
    ligne 1 = carte illustrée | Venir sur l'île ; ligne 2 = Se déplacer sur l'île | Google Maps.
-   Sur téléphone : carte, Venir, séparateur, Se déplacer, Google Maps. */
+   Sur téléphone : carte, Venir, séparateur, Google Maps, Se déplacer. */
 .venir-gmaps { margin: 0; }
 .venir-gmaps iframe { height: 260px; }
 @media (min-width: 900px) {
