@@ -34,9 +34,15 @@ body {
 
 h1, h2, h3 {
   color: var(--brun);
+  font-family: Raleway, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Grands titres (prénoms et titres de section) en Abril Fatface ; les sous-titres restent en Raleway. */
+h1, h2 {
   font-family: "Abril Fatface", Raleway, ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
-  line-height: 1.2;
 }
 
 a { color: var(--brun); text-decoration-color: rgba(181, 49, 42, 0.5); }
