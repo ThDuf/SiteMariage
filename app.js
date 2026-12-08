@@ -442,12 +442,14 @@ function envoyerRsvp(evenement) {
   dernieresLignes = lignes;
 
   function succes() {
+    compterEvenement("rsvp-envoye-" + (presence === "non" ? "non" : "oui"), "RSVP envoyé (" + (presence === "non" ? "non" : "oui") + ")");
     statut.textContent = presence === "non"
       ? "Merci pour votre réponse, vous nous manquerez !"
       : "Merci ! Votre réponse a bien été envoyée. À très vite le " + formatJourFrancais(CONFIG.date) + " !";
     formulaire.reset();
   }
   function echec(raison) {
+    compterEvenement("rsvp-echec", "RSVP : échec de l'envoi");
     statut.textContent = raison
       ? "Échec de l'envoi direct : " + raison + ". Votre réponse n'a pas été envoyée, utilisez le lien ci-dessous."
       : "Envoi direct indisponible (problème réseau ou blocage du navigateur). Votre réponse n'a pas été envoyée, utilisez le lien ci-dessous.";
@@ -574,3 +576,18 @@ siPresent("lien-mailto-secours", function (lien) {
   script.setAttribute("data-goatcounter", "https://" + CONFIG.goatcounter + ".goatcounter.com/count");
   document.head.appendChild(script);
 })();
+
+// Comptage de clics dans GoatCounter (apparaissent comme « événements » dans le tableau de bord).
+function compterEvenement(chemin, titre) {
+  if (window.goatcounter && typeof window.goatcounter.count === "function") {
+    window.goatcounter.count({ path: chemin, title: titre, event: true });
+  }
+}
+document.addEventListener("click", function (e) {
+  const cible = e.target.closest ? e.target.closest("a, button") : null;
+  if (!cible) return;
+  if (cible.matches('.hero a[href="#rsvp"]')) compterEvenement("clic-confirmer-presence", "Clic : Confirmer ma présence");
+  else if (cible.id === "lien-calendrier") compterEvenement("clic-agenda", "Clic : Ajouter à mon agenda");
+  else if (cible.id === "bouton-telephones") compterEvenement("clic-numeros", "Clic : Afficher nos numéros");
+  else if (cible.closest("#liste-hebergement") && cible.tagName === "A") compterEvenement("clic-logement-" + cible.textContent.trim().toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, "-").replace(/^-|-$/g, ""), "Logement : " + cible.textContent.trim());
+});
