@@ -108,7 +108,7 @@ function renseignerTextes() {
     e.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.lieu);
   });
 
-  // Menu « Ajouter à mon agenda » : liens Google, Outlook et Microsoft 365 construits depuis CONFIG ;
+  // Menu « Ajouter à mon agenda » : liens Google et Outlook construits depuis CONFIG ;
   // Apple et « Autre agenda » téléchargent assets/mariage-adele-et-thibault.ics (à régénérer si la date change).
   siPresent("menu-agenda", function (menu) {
     const debut = new Date(CONFIG.date);
@@ -132,7 +132,6 @@ function renseignerTextes() {
       location: CONFIG.lieu
     }).toString();
     document.getElementById("agenda-outlook").href = "https://outlook.live.com/calendar/0/deeplink/compose?" + outlook;
-    document.getElementById("agenda-office").href = "https://outlook.office.com/calendar/0/deeplink/compose?" + outlook;
 
     const bouton = document.getElementById("bouton-agenda");
     const liste = document.getElementById("choix-agenda");
