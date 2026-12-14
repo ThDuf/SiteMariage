@@ -2,6 +2,7 @@ const CONFIG = {
   prenom1: "Adèle",
   prenom2: "Thibault",
   date: "2027-06-12T16:00:00+02:00",
+  // Si la date change, mettre aussi à jour assets/mariage-adele-et-thibault.ics (bouton « Ajouter à mon agenda », Apple et autres).
   lieu: "Île-d'Aix, 17123 Charente-Maritime",
   // Statistiques de visites (GoatCounter, sans cookie) : mettre ici le code choisi
   // à l'inscription sur goatcounter.com (ex. "mariage-adele-thibault"). Vide = pas de suivi.

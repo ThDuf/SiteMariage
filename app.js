@@ -108,17 +108,45 @@ function renseignerTextes() {
     e.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.lieu);
   });
 
-  siPresent("lien-calendrier", function (e) {
+  // Menu « Ajouter à mon agenda » : liens Google, Outlook et Microsoft 365 construits depuis CONFIG ;
+  // Apple et « Autre agenda » téléchargent assets/mariage-adele-et-thibault.ics (à régénérer si la date change).
+  siPresent("menu-agenda", function (menu) {
     const debut = new Date(CONFIG.date);
     const fin = new Date(debut.getTime() + 8 * 3600 * 1000);
-    const params = new URLSearchParams({
+    const titre = "Mariage " + de(noms);
+    const details = "Cérémonie puis réception. Merci de confirmer votre présence sur le site du mariage.";
+    document.getElementById("agenda-google").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
       action: "TEMPLATE",
-      text: "Mariage " + de(noms),
+      text: titre,
       dates: formatHorodatageGoogle(debut) + "/" + formatHorodatageGoogle(fin),
-      details: "Cérémonie puis réception. Merci de confirmer votre présence sur le site du mariage.",
+      details: details,
       location: CONFIG.lieu
+    }).toString();
+    const outlook = new URLSearchParams({
+      path: "/calendar/action/compose",
+      rru: "addevent",
+      subject: titre,
+      startdt: debut.toISOString(),
+      enddt: fin.toISOString(),
+      body: details,
+      location: CONFIG.lieu
+    }).toString();
+    document.getElementById("agenda-outlook").href = "https://outlook.live.com/calendar/0/deeplink/compose?" + outlook;
+    document.getElementById("agenda-office").href = "https://outlook.office.com/calendar/0/deeplink/compose?" + outlook;
+
+    const bouton = document.getElementById("bouton-agenda");
+    const liste = document.getElementById("choix-agenda");
+    function ouvrir(oui) {
+      liste.hidden = !oui;
+      bouton.setAttribute("aria-expanded", oui ? "true" : "false");
+      menu.classList.toggle("ouvert", oui);
+    }
+    bouton.addEventListener("click", function () { ouvrir(liste.hidden); });
+    liste.addEventListener("click", function (e) { if (e.target.closest("a")) ouvrir(false); });
+    document.addEventListener("click", function (e) { if (!menu.contains(e.target)) ouvrir(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !liste.hidden) { ouvrir(false); bouton.focus(); }
     });
-    e.href = "https://calendar.google.com/calendar/render?" + params.toString();
   });
 }
 
@@ -587,7 +615,8 @@ document.addEventListener("click", function (e) {
   const cible = e.target.closest ? e.target.closest("a, button") : null;
   if (!cible) return;
   if (cible.matches('.hero a[href="#rsvp"]')) compterEvenement("clic-confirmer-presence", "Clic : Confirmer ma présence");
-  else if (cible.id === "lien-calendrier") compterEvenement("clic-agenda", "Clic : Ajouter à mon agenda");
+  else if (cible.id === "bouton-agenda") compterEvenement("clic-agenda", "Clic : Ajouter à mon agenda");
+  else if (cible.dataset && cible.dataset.agenda) compterEvenement("clic-agenda-" + cible.dataset.agenda, "Agenda : " + cible.textContent.trim());
   else if (cible.id === "bouton-telephones") compterEvenement("clic-numeros", "Clic : Afficher nos numéros");
   else if (cible.closest("#liste-hebergement") && cible.tagName === "A") compterEvenement("clic-logement-" + cible.textContent.trim().toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, "-").replace(/^-|-$/g, ""), "Logement : " + cible.textContent.trim());
 });

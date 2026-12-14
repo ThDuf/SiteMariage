@@ -48,7 +48,16 @@
       </div>
       <div class="actions-hero">
         <a class="bouton bouton-principal" href="#rsvp">Confirmer ma présence</a>
-        <a class="bouton bouton-secondaire" id="lien-calendrier" href="#" target="_blank" rel="noopener">Ajouter à mon agenda</a>
+        <div class="menu-agenda" id="menu-agenda">
+          <button type="button" class="bouton bouton-secondaire" id="bouton-agenda" aria-haspopup="true" aria-expanded="false" aria-controls="choix-agenda">Ajouter à mon agenda <svg class="chevron" aria-hidden="true" focusable="false" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5 L6 7.5 L9 4.5"></path></svg></button>
+          <ul class="choix-agenda" id="choix-agenda" hidden>
+            <li><a id="agenda-google" data-agenda="google" href="#" target="_blank" rel="noopener">Google Agenda</a></li>
+            <li><a id="agenda-apple" data-agenda="apple" href="assets/mariage-adele-et-thibault.ics">Apple (iPhone, iPad, Mac)</a></li>
+            <li><a id="agenda-outlook" data-agenda="outlook" href="#" target="_blank" rel="noopener">Outlook / Hotmail</a></li>
+            <li><a id="agenda-office" data-agenda="office365" href="#" target="_blank" rel="noopener">Outlook professionnel (Microsoft 365)</a></li>
+            <li><a id="agenda-ics" data-agenda="ics" href="assets/mariage-adele-et-thibault.ics" download="mariage-adele-et-thibault.ics">Autre agenda (fichier .ics)</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 

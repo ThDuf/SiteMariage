@@ -641,3 +641,36 @@ a:hover { color: var(--rouge); }
 }
 .separateur-venir .tilde { font-family: Lora, "Playfair Display", Georgia, serif; font-size: 1.8rem; line-height: 1; color: var(--doux); }
 .separateur-venir svg { width: 1.6rem; height: 1.6rem; display: block; color: var(--brun); }
+
+/* Menu déroulant « Ajouter à mon agenda » */
+.menu-agenda { position: relative; display: inline-flex; }
+.menu-agenda .bouton { font-family: inherit; line-height: inherit; display: inline-flex; align-items: center; gap: 0.4rem; }
+.menu-agenda .chevron { width: 0.85em; height: 0.85em; transition: transform 0.2s; }
+.menu-agenda.ouvert .chevron { transform: rotate(180deg); }
+.choix-agenda {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  min-width: 270px;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  text-align: left;
+  background: var(--blanc);
+  border: 1px solid var(--ligne);
+  border-radius: 14px;
+  box-shadow: var(--ombre);
+}
+.choix-agenda[hidden] { display: none; }
+.choix-agenda a {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  border-radius: 9px;
+  color: var(--brun);
+  text-decoration: none;
+  text-shadow: none;
+  font-size: 0.95rem;
+}
+.choix-agenda a:hover, .choix-agenda a:focus-visible { background: var(--sable); color: var(--rouge); }
